@@ -33,6 +33,7 @@ To use a real backend, set `APP_ENABLE_MOCKS=false` in `.env`. The dev server pr
 | `pnpm docs` / `pnpm docs:build`                    | Documentation site                                                                               |
 | `pnpm deps:audit`                                  | Audit production dependencies                                                                    |
 | `pnpm release`                                     | Bump the version, update `CHANGELOG.md`, and tag                                                 |
+| `pnpm template:check`                              | List template names left in a new project                                                        |
 
 ## Commits and releases
 
@@ -40,10 +41,11 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## Starting a project from the template
 
-1. Rename the project. `git grep -n -e 'React App' -e react-app -e react-template -e rwrotson -e 'Igor Lashkov'` lists every occurrence:
+1. Rename the project. `pnpm template:check` lists every remaining template name with its file and line:
    - Package and license: `name`, `description`, and `author` in `package.json`; `LICENSE`.
    - App name: `APP_NAME` in `src/shared/config/app-name.ts`. The document title, the home page heading, `index.html` (`%APP_NAME%`), and the tests use it; also update the `description` meta tag in `index.html`.
-   - Image names: `compose.yml`, `compose.dev.yml` (including the backend image), the `react-app:ci` tag in `.github/workflows/ci.yml`, the `LABEL` in `Dockerfile`, and the commands in `docs/deployment.md`.
+   - Image names: `compose.yml`, `compose.dev.yml` (including the backend image), the CI image tag in `.github/workflows/ci.yml`, the `LABEL` in `Dockerfile`, and the commands in `docs/deployment.md`.
    - Documentation: `README.md`, `docs/index.md`, `docs/.vitepress/config.ts`, and the backend links in `docs/architecture.md` and `docs/deployment.md`.
 2. Replace `openapi/openapi.json` with your backend's schema and run `pnpm api:generate`.
 3. Delete the notes example (`entities/note`, `features/create-note`, `features/delete-note`, `widgets/notes-list`, `pages/notes`), or keep it as a reference until the first real slice exists. Replace the handlers and `notes-db.ts` in `shared/mocks` with ones for your API; the dev server, tests, and E2E use them.
+4. Run `pnpm template:check` again. It exits with an error until no template names remain.

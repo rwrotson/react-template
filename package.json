@@ -34,6 +34,7 @@
     "gen": "plop --plopfile plopfile.ts",
     "deps:audit": "pnpm audit --prod --audit-level high",
     "release": "commit-and-tag-version",
+    "template:check": "tsx scripts/check-template-names.ts",
     "check": "pnpm fmt:check && pnpm typecheck && pnpm lint && pnpm lint:css && pnpm lint:arch && pnpm api:check && pnpm test"
   },
   "dependencies": {

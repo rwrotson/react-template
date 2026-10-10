@@ -28,6 +28,7 @@ pnpm test:e2e                    # Playwright against the production build (need
 pnpm build                       # typecheck + production bundle
 pnpm api:generate / api:check    # regenerate the API client from openapi/openapi.json / verify it is current without writing
 pnpm gen                         # scaffold a slice or shared UI component (plop)
+pnpm template:check              # list template names left after creating a project (fails in the template itself)
 pnpm docs:build                  # VitePress site with generated configuration and API reference
 pnpm deps:audit                  # audit production dependencies
 ```
