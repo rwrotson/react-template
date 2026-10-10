@@ -1,0 +1,43 @@
+# Getting Started
+
+## Requirements
+
+- [mise](https://mise.jdx.dev/) installs the pinned Node.js, pnpm, and hook tools from `mise.toml`.
+- Docker is needed only for the container image.
+
+```bash
+mise install
+pnpm install       # also installs the Git hooks (lefthook)
+pnpm dev           # http://localhost:5173 with the API mocked by MSW
+```
+
+To use a real backend, set `APP_ENABLE_MOCKS=false` in `.env`. The dev server proxies `/api` to `DEV_API_PROXY_TARGET`, which defaults to `http://localhost:8000`.
+
+## Commands
+
+| Command                                            | Purpose                                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `pnpm dev`                                         | Dev server with HMR                                                            |
+| `pnpm build`                                       | Type check and production bundle in `dist/`                                    |
+| `pnpm preview`                                     | Serve `dist/` locally                                                          |
+| `pnpm check`                                       | Format check, type check, ESLint, Stylelint, Steiger, unit tests with coverage |
+| `pnpm fmt` / `pnpm fmt:check`                      | Prettier                                                                       |
+| `pnpm lint` / `pnpm lint:css` / `pnpm lint:arch`   | ESLint / Stylelint / Steiger                                                   |
+| `pnpm typecheck`                                   | CSS module types and `tsc -b`                                                  |
+| `pnpm test` / `pnpm test:fast` / `pnpm test:watch` | Vitest with coverage / without coverage / watch                                |
+| `pnpm test:e2e`                                    | Playwright against the production build                                        |
+| `pnpm api:generate` / `pnpm api:check`             | Regenerate the API client / fail when it is stale                              |
+| `pnpm gen`                                         | Scaffold a slice or a shared UI component                                      |
+| `pnpm docs` / `pnpm docs:build`                    | Documentation site                                                             |
+| `pnpm deps:audit`                                  | Audit production dependencies                                                  |
+| `pnpm release`                                     | Bump the version, update `CHANGELOG.md`, and tag                               |
+
+## Commits and releases
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), and the `commit-msg` hook checks them. `pnpm release` derives the next version from the commits, updates `CHANGELOG.md`, commits, and tags `vX.Y.Z`. Pushing the tag runs the release workflow.
+
+## Starting a project from the template
+
+1. Replace `react-app`, `React App`, and `rwrotson/react-template` in `package.json`, `index.html`, `docs/.vitepress/config.ts`, and `README.md`.
+2. Replace `openapi/openapi.json` with your backend's schema and run `pnpm api:generate`.
+3. Delete the notes example (`entities/note`, `features/create-note`, `features/delete-note`, `widgets/notes-list`, `pages/notes`, `shared/mocks`), or keep it as a reference until the first real slice exists.

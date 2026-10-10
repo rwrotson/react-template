@@ -1,0 +1,29 @@
+import { expect, test } from './fixtures';
+
+test('navigates from home to notes', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('heading', { name: 'React App' })).toBeVisible();
+  await page.getByRole('link', { name: 'Open notes' }).click();
+
+  await expect(page).toHaveURL('/notes');
+  await expect(page.getByRole('heading', { name: 'Notes' })).toBeVisible();
+});
+
+test('serves deep links and shows not found for unknown URLs', async ({ page }) => {
+  await page.goto('/notes');
+  await expect(page.getByRole('heading', { name: 'Notes' })).toBeVisible();
+
+  await page.goto('/does-not-exist');
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+});
+
+test('switches the color theme', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('combobox', { name: 'Theme' }).selectOption('dark');
+
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});

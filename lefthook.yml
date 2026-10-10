@@ -1,0 +1,50 @@
+# Git hooks, installed by `pnpm install`. Run one manually with `pnpm exec lefthook run pre-commit`.
+rc: scripts/hooks-env.sh
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      group:
+        piped: true
+        jobs:
+          - name: eslint
+            glob: '*.{ts,tsx,mjs}'
+            run: pnpm exec eslint --max-warnings 0 --no-warn-ignored --fix {staged_files}
+            stage_fixed: true
+          - name: prettier
+            glob: '*.{ts,tsx,js,mjs,json,css,md,yml,yaml,html}'
+            run: pnpm exec prettier --write --ignore-unknown {staged_files}
+            stage_fixed: true
+    - name: stylelint
+      glob: 'src/**/*.css'
+      run: pnpm exec stylelint --fix {staged_files}
+      stage_fixed: true
+    - name: typecheck
+      glob: '*.{ts,tsx,css}'
+      run: pnpm typecheck
+    - name: steiger
+      glob: 'src/**/*'
+      run: pnpm lint:arch
+    - name: actionlint
+      glob: '.github/workflows/*.{yml,yaml}'
+      run: actionlint {staged_files}
+    - name: secrets
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    - name: large-files
+      run: |
+        for file in {staged_files}; do
+          if [ -f "$file" ] && [ "$(wc -c < "$file")" -gt 512000 ]; then
+            echo "$file is larger than 500 KB"; exit 1
+          fi
+        done
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: tests
+      run: pnpm test:fast

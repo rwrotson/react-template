@@ -1,0 +1,43 @@
+# Rendered by the nginx entrypoint (envsubst) into /tmp/nginx/default.conf.
+server {
+    listen 8080;
+    listen [::]:8080;
+    server_name _;
+    server_tokens off;
+
+    root /usr/share/nginx/html;
+    index index.html;
+    charset utf-8;
+
+    gzip on;
+    gzip_vary on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # Runtime configuration written at container start.
+    location = /config.js {
+        alias /tmp/runtime-config/config.js;
+        default_type text/javascript;
+        add_header Cache-Control "no-store" always;
+        include /tmp/nginx/snippets/security-headers.conf;
+    }
+
+    # Content-hashed bundles never change.
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        include /tmp/nginx/snippets/security-headers.conf;
+    }
+
+    # Client-side routes fall back to index.html, which must always be revalidated.
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-cache" always;
+        include /tmp/nginx/snippets/security-headers.conf;
+    }
+}

@@ -1,0 +1,26 @@
+import { type ErrorComponentProps, useRouter } from '@tanstack/react-router';
+import { type ReactNode, useEffect } from 'react';
+
+import { useLogger } from '@/shared/lib/logger';
+import { ErrorState } from '@/shared/ui';
+
+/** Shown when a route fails to render; logs the error and offers a retry. */
+export function RouteError({ error, reset }: ErrorComponentProps): ReactNode {
+  const logger = useLogger();
+  const router = useRouter();
+
+  useEffect(() => {
+    logger.error('Route failed', { error });
+  }, [logger, error]);
+
+  return (
+    <ErrorState
+      title="Something went wrong"
+      message={error instanceof Error ? error.message : undefined}
+      onRetry={() => {
+        reset();
+        void router.invalidate();
+      }}
+    />
+  );
+}

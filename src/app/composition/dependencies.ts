@@ -1,0 +1,42 @@
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
+
+import { createHttpNoteRepository, type NoteRepository } from '@/entities/note';
+import { createApiClient } from '@/shared/api';
+import type { AppConfig } from '@/shared/config';
+import type { Logger } from '@/shared/lib/logger';
+
+/** Everything the component tree needs from the outside world. */
+export interface AppDependencies {
+  readonly config: AppConfig;
+  readonly logger: Logger;
+  readonly queryClient: QueryClient;
+  readonly noteRepository: NoteRepository;
+}
+
+/** Creates a query client that logs failed queries and mutations. */
+export function createQueryClient(logger: Logger): QueryClient {
+  return new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error, query) => {
+        logger.error('Query failed', { error, queryKey: query.queryKey });
+      },
+    }),
+    mutationCache: new MutationCache({
+      onError: (error, _variables, _context, mutation) => {
+        logger.error('Mutation failed', { error, mutationKey: mutation.options.mutationKey });
+      },
+    }),
+    defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+  });
+}
+
+/** Composition root: binds ports to adapters for the running application. */
+export function createDependencies(config: AppConfig, logger: Logger): AppDependencies {
+  const apiClient = createApiClient({ baseUrl: config.apiBaseUrl });
+  return {
+    config,
+    logger,
+    queryClient: createQueryClient(logger),
+    noteRepository: createHttpNoteRepository(apiClient),
+  };
+}

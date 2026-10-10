@@ -1,0 +1,80 @@
+/* Design tokens. Components use only these variables for colors, spacing, radii, and type. */
+:root {
+  color-scheme: light;
+
+  --color-bg: #f7f7f8;
+  --color-surface: #fff;
+  --color-text: #1b1b1f;
+  --color-text-muted: #5c5f6a;
+  --color-border: #d9dae0;
+  --color-primary: #3b4fd8;
+  --color-primary-hover: #2f40b5;
+  --color-primary-contrast: #fff;
+  --color-danger: #c62f3b;
+  --color-danger-hover: #a52530;
+  --color-danger-contrast: #fff;
+  --color-focus: #3b4fd8;
+  --color-backdrop: rgb(0 0 0 / 40%);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-full: 50%;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', menlo, monospace;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --line-height: 1.5;
+
+  --shadow-popup: 0 10px 30px rgb(0 0 0 / 20%);
+  --z-dialog: 100;
+  --content-width: 48rem;
+  --duration-fast: 120ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #121216;
+  --color-surface: #1c1c22;
+  --color-text: #ececf1;
+  --color-text-muted: #a1a3ad;
+  --color-border: #34353d;
+  --color-primary: #8b99ff;
+  --color-primary-hover: #a6b1ff;
+  --color-primary-contrast: #121216;
+  --color-danger: #ff7b84;
+  --color-danger-hover: #ff99a0;
+  --color-danger-contrast: #121216;
+  --color-focus: #8b99ff;
+  --color-backdrop: rgb(0 0 0 / 60%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --color-bg: #121216;
+    --color-surface: #1c1c22;
+    --color-text: #ececf1;
+    --color-text-muted: #a1a3ad;
+    --color-border: #34353d;
+    --color-primary: #8b99ff;
+    --color-primary-hover: #a6b1ff;
+    --color-primary-contrast: #121216;
+    --color-danger: #ff7b84;
+    --color-danger-hover: #ff99a0;
+    --color-danger-contrast: #121216;
+    --color-focus: #8b99ff;
+    --color-backdrop: rgb(0 0 0 / 60%);
+  }
+}

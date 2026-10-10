@@ -1,0 +1,72 @@
+import { createMemoryHistory } from '@tanstack/react-router';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+
+import { createFakeNoteRepository } from '@/entities/note/testing';
+import { readAppConfig } from '@/shared/config';
+import { createNoopLogger, type Logger } from '@/shared/lib/logger';
+import { createTestQueryClient } from '@/shared/testing';
+
+import { App } from './app';
+import type { AppDependencies } from './composition/dependencies';
+
+function renderApp(path: string, overrides: Partial<AppDependencies> = {}): AppDependencies {
+  const dependencies: AppDependencies = {
+    config: readAppConfig({}),
+    logger: createNoopLogger(),
+    queryClient: createTestQueryClient(),
+    noteRepository: createFakeNoteRepository([{ id: '1', content: 'Buy milk' }]),
+    ...overrides,
+  };
+  render(
+    <App dependencies={dependencies} history={createMemoryHistory({ initialEntries: [path] })} />,
+  );
+  return dependencies;
+}
+
+describe('App', () => {
+  it('renders the home page and navigates to notes', async () => {
+    renderApp('/');
+
+    expect(await screen.findByRole('heading', { name: 'React App' })).toBeVisible();
+    await userEvent.click(screen.getByRole('link', { name: 'Open notes' }));
+
+    expect(await screen.findByRole('heading', { name: 'Notes' })).toBeVisible();
+    expect(await screen.findByRole('article', { name: 'Buy milk' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Notes' })).toHaveAttribute('data-status', 'active');
+  });
+
+  it('creates a note on the notes page', async () => {
+    renderApp('/notes');
+
+    await userEvent.type(await screen.findByRole('textbox', { name: 'New note' }), 'Call mom');
+    await userEvent.click(screen.getByRole('button', { name: 'Add note' }));
+
+    expect(await screen.findByRole('article', { name: 'Call mom' })).toBeVisible();
+  });
+
+  it('renders the not-found page for unknown URLs', async () => {
+    renderApp('/missing');
+
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeVisible();
+  });
+
+  it('logs route errors and offers a retry', async () => {
+    const logger: Logger = { ...createNoopLogger(), error: vi.fn() };
+    const repository = createFakeNoteRepository();
+    // A repository that breaks its contract makes the notes list throw during render.
+    vi.spyOn(repository, 'list').mockResolvedValue({} as never);
+    // React reports the render error to the console before the error component takes over.
+    vi.mocked(console.error).mockImplementation(() => undefined);
+    vi.mocked(console.warn).mockImplementation(() => undefined);
+    renderApp('/notes', { logger, noteRepository: repository });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
+    expect(logger.error).toHaveBeenCalledWith(
+      'Route failed',
+      expect.objectContaining({ error: expect.any(TypeError) }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+  });
+});

@@ -1,0 +1,69 @@
+import { AlertDialog } from '@base-ui/react/alert-dialog';
+import { type ReactNode, useState } from 'react';
+
+import { Button } from '../button';
+import styles from './confirm-dialog.module.css';
+
+export interface ConfirmDialogProps {
+  /** Content of the button that opens the dialog. */
+  readonly trigger: ReactNode;
+  readonly triggerLabel?: string;
+  readonly title: string;
+  readonly description: ReactNode;
+  readonly confirmLabel: string;
+  readonly cancelLabel?: string;
+  /** Runs on confirmation; the dialog closes when the returned promise settles. */
+  readonly onConfirm: () => Promise<unknown>;
+}
+
+/** Alert dialog that asks the user to confirm a destructive action. */
+export function ConfirmDialog({
+  trigger,
+  triggerLabel,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel = 'Cancel',
+  onConfirm,
+}: ConfirmDialogProps): ReactNode {
+  const [open, setOpen] = useState(false);
+  const [pending, setPending] = useState(false);
+
+  const confirm = async (): Promise<void> => {
+    setPending(true);
+    try {
+      await onConfirm();
+    } finally {
+      setPending(false);
+      setOpen(false);
+    }
+  };
+
+  return (
+    <AlertDialog.Root open={open} onOpenChange={setOpen}>
+      <AlertDialog.Trigger
+        render={<Button variant="secondary" />}
+        {...(triggerLabel === undefined ? {} : { 'aria-label': triggerLabel })}
+      >
+        {trigger}
+      </AlertDialog.Trigger>
+      <AlertDialog.Portal>
+        <AlertDialog.Backdrop className={styles.backdrop} />
+        <AlertDialog.Popup className={styles.popup}>
+          <AlertDialog.Title className={styles.title}>{title}</AlertDialog.Title>
+          <AlertDialog.Description className={styles.description}>
+            {description}
+          </AlertDialog.Description>
+          <div className={styles.actions}>
+            <AlertDialog.Close render={<Button variant="secondary" />} disabled={pending}>
+              {cancelLabel}
+            </AlertDialog.Close>
+            <Button variant="danger" disabled={pending} onClick={() => void confirm()}>
+              {confirmLabel}
+            </Button>
+          </div>
+        </AlertDialog.Popup>
+      </AlertDialog.Portal>
+    </AlertDialog.Root>
+  );
+}
