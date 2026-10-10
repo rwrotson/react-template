@@ -15,7 +15,7 @@ Tool versions come from `mise.toml` (`mise install`). Every task is a pnpm scrip
 ```bash
 pnpm install --frozen-lockfile   # install; also installs Git hooks
 pnpm dev                         # dev server, API mocked by MSW
-pnpm check                       # fmt:check, typecheck, lint, lint:css, lint:arch, test (coverage)
+pnpm check                       # fmt:check, typecheck, lint, lint:css, lint:arch, api:check, test (coverage)
 
 pnpm fmt / pnpm fmt:check        # Prettier
 pnpm typecheck                   # CSS module types + tsc -b (app, tests, node configs)

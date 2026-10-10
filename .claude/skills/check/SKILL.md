@@ -8,8 +8,7 @@ description: Run the full local verification suite (format, types, lint, CSS, ar
 Run these in order and stop at the first failure to fix it:
 
 ```bash
-pnpm check              # fmt:check, typecheck, lint, lint:css, lint:arch, test (90% coverage)
-pnpm api:check          # when openapi/ or src/shared/api/ changed
+pnpm check              # fmt:check, typecheck, lint, lint:css, lint:arch, api:check, test (90% coverage)
 pnpm test:e2e           # when routes, pages, index.html, or the build changed (needs `pnpm exec playwright install chromium`)
 pnpm build              # when vite.config.ts, dependencies, or entry points changed
 pnpm docs:build         # when docs/, typedoc.json, exported APIs, or the config schema changed
