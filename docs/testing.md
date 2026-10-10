@@ -24,10 +24,12 @@ Test components by role and accessible name (`getByRole('button', { name: 'Add n
 
 ## End-to-end tests
 
-Playwright runs `e2e/*.spec.ts` in Chromium against the production bundle served by `vite preview`, with the API mocked by MSW. Preview sends the production security headers, read from the nginx snippet by `scripts/security-headers.ts`. Every test fails on browser console errors and uncaught exceptions, which include CSP violations. `@axe-core/playwright` checks pages for WCAG 2.2 AA violations.
+Playwright runs `e2e/*.spec.ts` in Chromium against the production bundle served by `vite preview`, with the API mocked by MSW. Preview sends the production security headers, read from the nginx snippet by `scripts/security-headers.ts`. Every test fails on browser console errors and uncaught exceptions, which include CSP violations. `@axe-core/playwright` checks pages for WCAG 2.2 AA violations. A test that expects a browser error lists it with `test.use({ allowedBrowserErrors: [/pattern/] })`.
+
+CI also runs the suite against the production image started with `APP_ENABLE_MOCKS=true`, after curl checks of `/config.js`, cache headers, the CSP, and the `/api/` 404.
 
 ```bash
 pnpm exec playwright install chromium   # once
 pnpm test:e2e
-E2E_BASE_URL=http://localhost:8080 pnpm test:e2e   # against a running container
+E2E_BASE_URL=http://localhost:8080 pnpm test:e2e   # against a running container with APP_ENABLE_MOCKS=true
 ```
