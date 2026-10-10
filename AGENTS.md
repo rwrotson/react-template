@@ -59,6 +59,7 @@ pnpm deps:audit                  # audit production dependencies
 - **`quality`**: `fmt:check`, `typecheck`, `lint`, `lint:css`, `lint:arch`, `api:check`.
 - **`test`**: `pnpm test` with 90% coverage; uploads the coverage report.
 - **`e2e`**: Playwright in Chromium; uploads the report on failure.
+- **`generators`**: runs every `pnpm gen` generator, then format, type, lint, architecture, and unit checks on the result.
 - **`lowest`**: installs with `--resolution-mode=lowest-direct` and no lockfile, then runs `typecheck` and `test:fast`.
 - **`build`**: `vite build` (`quality` already type-checks), `pnpm docs:build`, `pnpm deps:audit`, and a Trivy filesystem scan (CRITICAL/HIGH).
 - **`image`**: builds the production image, checks that an invalid `APP_API_BASE_URL` stops it, smoke-tests it read-only (config, headers, `/api/` 404), runs the E2E suite against it with mocks enabled, and scans it with Trivy.

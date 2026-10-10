@@ -89,7 +89,7 @@ The contract matches the `/api/v1/notes` routes and problem details of [fastapi-
 
 ## Adding code
 
-Generate the structure with `pnpm gen` (plop), then fill it in. Each layer gets a starting point that passes `pnpm check`:
+Generate the structure with `pnpm gen` (plop), then fill it in. Each layer gets a starting point that passes `pnpm check`; the CI `generators` job verifies this:
 
 | Layer      | Generated                                                                                               |
 | ---------- | ------------------------------------------------------------------------------------------------------- |
