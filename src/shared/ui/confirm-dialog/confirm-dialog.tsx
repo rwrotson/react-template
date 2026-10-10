@@ -1,5 +1,5 @@
 import { AlertDialog } from '@base-ui/react/alert-dialog';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 
 import { Button } from '../button';
 import styles from './confirm-dialog.module.css';
@@ -8,6 +8,8 @@ export interface ConfirmDialogProps {
   /** Content of the button that opens the dialog. */
   readonly trigger: ReactNode;
   readonly triggerLabel?: string;
+  /** Accessible description of the trigger, such as the item it acts on. */
+  readonly triggerDescription?: string;
   readonly title: string;
   readonly description: ReactNode;
   readonly confirmLabel: string;
@@ -20,6 +22,7 @@ export interface ConfirmDialogProps {
 export function ConfirmDialog({
   trigger,
   triggerLabel,
+  triggerDescription,
   title,
   description,
   confirmLabel,
@@ -28,6 +31,7 @@ export function ConfirmDialog({
 }: ConfirmDialogProps): ReactNode {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
+  const descriptionId = useId();
 
   const confirm = async (): Promise<void> => {
     setPending(true);
@@ -46,9 +50,16 @@ export function ConfirmDialog({
       <AlertDialog.Trigger
         render={<Button variant="secondary" />}
         {...(triggerLabel === undefined ? {} : { 'aria-label': triggerLabel })}
+        {...(triggerDescription === undefined ? {} : { 'aria-describedby': descriptionId })}
       >
         {trigger}
       </AlertDialog.Trigger>
+      {/* Hidden elements still provide `aria-describedby` text. */}
+      {triggerDescription !== undefined && (
+        <span id={descriptionId} hidden>
+          {triggerDescription}
+        </span>
+      )}
       <AlertDialog.Portal>
         <AlertDialog.Backdrop className={styles.backdrop} />
         <AlertDialog.Popup className={styles.popup}>

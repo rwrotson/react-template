@@ -13,7 +13,8 @@ export function DeleteNoteButton({ note }: { readonly note: Note }): ReactNode {
   return (
     <ConfirmDialog
       trigger="Delete"
-      triggerLabel={`Delete note: ${note.content}`}
+      triggerLabel="Delete note"
+      triggerDescription={note.content}
       title="Delete this note?"
       description={note.content}
       confirmLabel="Delete"

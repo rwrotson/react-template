@@ -32,6 +32,21 @@ describe('ConfirmDialog', () => {
     expect(screen.getByRole('button', { name: 'Remove' })).toBeInTheDocument();
   });
 
+  it('describes the trigger', () => {
+    render(
+      <ConfirmDialog
+        trigger="Remove"
+        triggerDescription="Buy milk"
+        title="Remove?"
+        description="Sure?"
+        confirmLabel="Remove"
+        onConfirm={() => Promise.resolve()}
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'Remove' })).toHaveAccessibleDescription('Buy milk');
+  });
+
   it('confirms the action and closes', async () => {
     const onConfirm = vi.fn().mockResolvedValue(undefined);
     renderDialog(onConfirm);

@@ -12,7 +12,10 @@ test('creates and deletes a note', async ({ page }) => {
   await expect(note).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'New note' })).toHaveValue('');
 
-  await note.getByRole('button', { name: 'Delete note: Water the plants' }).click();
+  await expect(note.getByRole('button', { name: 'Delete note' })).toHaveAccessibleDescription(
+    'Water the plants',
+  );
+  await note.getByRole('button', { name: 'Delete note' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
 
   await expect(note).toBeHidden();

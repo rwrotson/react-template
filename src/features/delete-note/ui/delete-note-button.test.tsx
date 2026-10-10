@@ -34,11 +34,19 @@ function renderButton(
 }
 
 async function confirmDelete(): Promise<void> {
-  await userEvent.click(screen.getByRole('button', { name: 'Delete note: Buy milk' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Delete note' }));
   await userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
 }
 
 describe('DeleteNoteButton', () => {
+  it('describes the trigger with the note content', () => {
+    renderButton(createFakeNoteRepository([note]));
+
+    expect(screen.getByRole('button', { name: 'Delete note' })).toHaveAccessibleDescription(
+      'Buy milk',
+    );
+  });
+
   it('deletes the note after confirmation and refreshes note queries', async () => {
     const repository = createFakeNoteRepository([note]);
     const queryClient = createTestQueryClient();

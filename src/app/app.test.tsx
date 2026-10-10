@@ -84,7 +84,7 @@ describe('App', () => {
     const logger: Logger = { ...createNoopLogger(), error: vi.fn() };
     const repository = createFakeNoteRepository();
     // A repository that breaks its contract makes the notes list throw during render.
-    vi.spyOn(repository, 'list').mockResolvedValue({} as never);
+    const list = vi.spyOn(repository, 'list').mockResolvedValue({} as never);
     // React reports the render error to the console before the error component takes over.
     vi.mocked(console.error).mockImplementation(() => undefined);
     vi.mocked(console.warn).mockImplementation(() => undefined);
@@ -95,6 +95,13 @@ describe('App', () => {
       'Route failed',
       expect.objectContaining({ error: expect.any(TypeError) }),
     );
+    const callsBeforeRetry = list.mock.calls.length;
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+    // The retry reloads the route; the broken repository fails again.
+    await waitFor(() => {
+      expect(list.mock.calls.length).toBeGreaterThan(callsBeforeRetry);
+    });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
   });
 });

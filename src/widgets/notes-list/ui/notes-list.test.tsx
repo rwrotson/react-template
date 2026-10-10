@@ -29,13 +29,13 @@ describe('NotesList', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Loading notes');
     const list = await screen.findByRole('list', { name: 'Notes' });
     const item = within(list).getByRole('article', { name: 'Buy milk' });
-    expect(within(item).getByRole('button', { name: 'Delete note: Buy milk' })).toBeInTheDocument();
+    expect(within(item).getByRole('button', { name: 'Delete note' })).toBeInTheDocument();
   });
 
   it('removes a deleted note from the list', async () => {
     renderList(createFakeNoteRepository([{ id: '1', content: 'Buy milk' }]));
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Delete note: Buy milk' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete note' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
 
     expect(await screen.findByText(/No notes yet/)).toBeVisible();
