@@ -13,7 +13,7 @@ description: Add a Feature-Sliced Design slice (entity, feature, widget, or page
    - A generic, business-free component → `shared/ui/<name>`
 2. Scaffold it. Do not create the files by hand:
    ```bash
-   pnpm gen slice <layer> <name> <segments>   # segments: model, api, model,api, or '' for none
+   pnpm gen slice <layer> <name>   # layer-specific segments, public API, and tests
    pnpm gen shared-ui <name>
    ```
 3. Implement the slice:

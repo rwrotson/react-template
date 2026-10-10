@@ -89,7 +89,15 @@ The contract matches the `/api/v1/notes` routes and problem details of [fastapi-
 
 ## Adding code
 
-Generate the structure with `pnpm gen` (plop), then fill it in:
+Generate the structure with `pnpm gen` (plop), then fill it in. Each layer gets a starting point that passes `pnpm check`:
+
+| Layer      | Generated                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------- |
+| `entities` | Type, repository port with provider and hook, query keys and options, a card component, and their tests |
+| `features` | A `useMutation` hook and a button that runs it and shows failures with `getErrorMessage()`              |
+| `widgets`  | A component                                                                                             |
+| `pages`    | A `<name>-page` component with its `h1`                                                                 |
+| shared UI  | A component exported from `@/shared/ui`                                                                 |
 
 1. Put domain types, the port, and query options in `entities/<name>/model`, and the adapter in `entities/<name>/api`. Add it to the composition root.
 2. Put interactions in `features/<verb>-<noun>/` and composite blocks in `widgets/<name>/`.
