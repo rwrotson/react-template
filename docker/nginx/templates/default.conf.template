@@ -29,7 +29,9 @@ server {
 
     # The image serves no API. Without this, API calls would get index.html from the SPA fallback.
     # A reverse proxy in front of nginx that routes /api to the backend handles these requests first.
-    location /api/ {
+    location ^~ /api/ {
+        # An empty type map keeps the problem type for paths with an extension (`/api/x.json`).
+        types {}
         default_type application/problem+json;
         add_header Cache-Control "no-store" always;
         include /tmp/nginx/snippets/security-headers.conf;
@@ -37,9 +39,16 @@ server {
     }
 
     # Content-hashed bundles never change.
-    location /assets/ {
+    location ^~ /assets/ {
         try_files $uri =404;
         add_header Cache-Control "public, max-age=31536000, immutable" always;
+        include /tmp/nginx/snippets/security-headers.conf;
+    }
+
+    # A missing file is a 404, not the SPA fallback; client-side routes have no file extension.
+    location ~ \.[A-Za-z0-9]+$ {
+        try_files $uri =404;
+        add_header Cache-Control "no-cache" always;
         include /tmp/nginx/snippets/security-headers.conf;
     }
 
