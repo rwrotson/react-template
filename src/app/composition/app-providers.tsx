@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { NoteRepositoryProvider } from '@/entities/note';
 import { LoggerProvider } from '@/shared/lib/logger';
+import { ToastProvider } from '@/shared/ui';
 
 import type { AppDependencies } from './dependencies';
 
@@ -18,7 +19,7 @@ export function AppProviders({
     <QueryClientProvider client={dependencies.queryClient}>
       <LoggerProvider value={dependencies.logger}>
         <NoteRepositoryProvider value={dependencies.noteRepository}>
-          {children}
+          <ToastProvider>{children}</ToastProvider>
         </NoteRepositoryProvider>
       </LoggerProvider>
     </QueryClientProvider>

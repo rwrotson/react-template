@@ -40,6 +40,7 @@
 
   --shadow-popup: 0 10px 30px rgb(0 0 0 / 20%);
   --z-dialog: 100;
+  --z-toast: 200;
   --content-width: 48rem;
   --duration-fast: 120ms;
 }

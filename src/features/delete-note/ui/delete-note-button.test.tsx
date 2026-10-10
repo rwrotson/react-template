@@ -11,6 +11,7 @@ import {
 } from '@/entities/note';
 import { createFakeNoteRepository } from '@/entities/note/testing';
 import { createQueryWrapper, createTestQueryClient } from '@/shared/testing';
+import { ToastProvider } from '@/shared/ui';
 
 import { DeleteNoteButton } from './delete-note-button';
 
@@ -24,7 +25,9 @@ function renderButton(
   render(
     <QueryWrapper>
       <NoteRepositoryProvider value={repository}>
-        <DeleteNoteButton note={note} />
+        <ToastProvider>
+          <DeleteNoteButton note={note} />
+        </ToastProvider>
       </NoteRepositoryProvider>
     </QueryWrapper>,
   );
@@ -63,16 +66,17 @@ describe('DeleteNoteButton', () => {
     await expect(remove.mock.results[0]?.value).rejects.toThrow(NoteNotFoundError);
   });
 
-  it('closes the dialog when deletion fails', async () => {
+  it('closes the dialog and reports a failed deletion', async () => {
     const repository = createFakeNoteRepository([note]);
     vi.spyOn(repository, 'remove').mockRejectedValue(new Error('offline'));
     renderButton(repository);
 
     await confirmDelete();
 
-    await waitFor(() => {
-      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
-    });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not delete the note');
+    expect(
+      screen.queryByRole('alertdialog', { name: 'Delete this note?' }),
+    ).not.toBeInTheDocument();
     await expect(repository.list()).resolves.toEqual([note]);
   });
 });

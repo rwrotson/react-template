@@ -83,7 +83,7 @@ The contract matches the `/api/v1/notes` routes and problem details of [fastapi-
 
 - Invalid runtime configuration stops startup and shows the validation message on the page.
 - Route render errors show `RouteError` and are logged. Uncaught render errors go to the logger through `createRoot` options.
-- Failed queries and mutations are logged by the query client caches.
+- Failed queries and mutations are logged by the query client caches. Forms show mutation failures inline. Other actions report them with `useToast()` from `shared/ui`, whose `ToastProvider` is mounted in `AppProviders`.
 - `shared/lib/logger` defines the `Logger` port, with console, JSON, and no-op implementations. To send logs to an error-tracking service, implement the port and wire it in `app/main.tsx`.
 - Web Vitals are reported through the logger.
 

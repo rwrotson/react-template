@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { type NoteRepository, NoteRepositoryProvider } from '@/entities/note';
 import { createFakeNoteRepository } from '@/entities/note/testing';
 import { createQueryWrapper } from '@/shared/testing';
+import { ToastProvider } from '@/shared/ui';
 
 import { NotesList } from './notes-list';
 
@@ -13,7 +14,9 @@ function renderList(repository: NoteRepository): void {
   render(
     <QueryWrapper>
       <NoteRepositoryProvider value={repository}>
-        <NotesList />
+        <ToastProvider>
+          <NotesList />
+        </ToastProvider>
       </NoteRepositoryProvider>
     </QueryWrapper>,
   );
