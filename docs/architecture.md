@@ -73,7 +73,7 @@ Do not copy server data into Zustand. Invalidate query keys after a mutation (`n
 
 ## API client
 
-`openapi/openapi.json` is the contract. `pnpm api:generate` runs `@hey-api/openapi-ts` into `src/shared/api/generated/`, producing types, an SDK, and Zod schemas. The SDK validates responses at runtime. The generated code is committed, and CI fails when it is out of date (`pnpm api:check`).
+`openapi/openapi.json` is the contract. `pnpm api:generate` runs `@hey-api/openapi-ts` into `src/shared/api/generated/`, producing types, an SDK, and Zod schemas. The SDK validates responses at runtime. The generated code is committed, and CI fails when it is out of date: `pnpm api:check` generates into a temporary directory and compares, without touching the committed files.
 
 `createApiClient()` in `shared/api` adds an `X-Request-ID` header to every request. It throws error responses as `ApiError`, which carries RFC 9457 problem details, and failed `fetch` calls as `NetworkError`. Response validation errors are rethrown unchanged. `getErrorMessage()` turns any of them into text for the user; never render `error.message` directly.
 

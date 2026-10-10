@@ -1,6 +1,7 @@
-import { defineConfig } from '@hey-api/openapi-ts';
+import { defineConfig, type UserConfig } from '@hey-api/openapi-ts';
 
-export default defineConfig({
+/** Generator settings, also used by `pnpm api:check` with a temporary output directory. */
+export const apiClientConfig = {
   input: './openapi/openapi.json',
   output: { path: './src/shared/api/generated' },
   plugins: [
@@ -9,4 +10,6 @@ export default defineConfig({
     'zod',
     { name: '@hey-api/sdk', validator: true },
   ],
-});
+} satisfies UserConfig;
+
+export default defineConfig(apiClientConfig);

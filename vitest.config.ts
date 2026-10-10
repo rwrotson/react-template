@@ -25,7 +25,9 @@ export default defineConfig((env) =>
           // Browser-only; exercised by the E2E suite.
           'src/shared/mock-worker/**',
           'src/shared/testing/**',
+          // CLI entry points; their logic lives in tested modules.
           'scripts/gen-*.ts',
+          'scripts/check-*.ts',
         ],
         thresholds: { lines: 90, branches: 90, functions: 90, statements: 90 },
       },
