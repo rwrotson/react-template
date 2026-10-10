@@ -29,6 +29,16 @@ export class NetworkError extends Error {
   }
 }
 
+const TRANSIENT_STATUSES = new Set([408, 429]);
+
+/** Whether repeating the request may succeed: no response, a timeout, rate limiting, or a server error. */
+export function isTransientError(error: unknown): boolean {
+  if (error instanceof NetworkError) {
+    return true;
+  }
+  return error instanceof ApiError && (error.status >= 500 || TRANSIENT_STATUSES.has(error.status));
+}
+
 /** Describes a failure in words that can be shown to the user. */
 export function getErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {

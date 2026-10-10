@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
 
+import { ApiError, NetworkError } from '@/shared/api';
 import { readAppConfig } from '@/shared/config';
 import { createNoopLogger, type Logger } from '@/shared/lib/logger';
 import { server } from '@/shared/testing';
@@ -35,5 +36,23 @@ describe('createQueryClient', () => {
 
     expect(logger.error).toHaveBeenCalledWith('Query failed', { error, queryKey: ['x'] });
     expect(logger.error).toHaveBeenCalledWith('Mutation failed', { error, mutationKey: ['m'] });
+  });
+});
+
+describe('createQueryClient retries', () => {
+  const retry = createQueryClient(createNoopLogger()).getDefaultOptions().queries?.retry;
+  const shouldRetry = (failureCount: number, error: Error): unknown =>
+    typeof retry === 'function' ? retry(failureCount, error) : retry;
+
+  it('retries a transient failure once', () => {
+    const error = new NetworkError(new TypeError('Failed to fetch'));
+
+    expect(shouldRetry(0, error)).toBe(true);
+    expect(shouldRetry(1, error)).toBe(false);
+  });
+
+  it('does not retry client errors or invalid responses', () => {
+    expect(shouldRetry(0, new ApiError(404, undefined, undefined))).toBe(false);
+    expect(shouldRetry(0, new Error('invalid response'))).toBe(false);
   });
 });

@@ -1,7 +1,7 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 
 import { createHttpNoteRepository, type NoteRepository } from '@/entities/note';
-import { createApiClient } from '@/shared/api';
+import { createApiClient, isTransientError } from '@/shared/api';
 import type { AppConfig } from '@/shared/config';
 import type { Logger } from '@/shared/lib/logger';
 
@@ -25,7 +25,13 @@ export function createQueryClient(logger: Logger): QueryClient {
         logger.error('Mutation failed', { error, mutationKey: mutation.options.mutationKey });
       },
     }),
-    defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+    defaultOptions: {
+      queries: {
+        staleTime: 30_000,
+        // Client errors, missing entities, and invalid responses fail the same way on every attempt.
+        retry: (failureCount, error) => failureCount < 1 && isTransientError(error),
+      },
+    },
   });
 }
 

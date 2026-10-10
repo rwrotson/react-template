@@ -4,6 +4,6 @@ export {
   createApiClient,
   REQUEST_ID_HEADER,
 } from './client';
-export { ApiError, getErrorMessage, isApiError, NetworkError } from './errors';
+export { ApiError, getErrorMessage, isApiError, isTransientError, NetworkError } from './errors';
 export * from './generated';
 export * as apiSchemas from './generated/zod.gen';

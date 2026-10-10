@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createApiClient, REQUEST_ID_HEADER } from './client';
-import { ApiError, getErrorMessage, isApiError, NetworkError } from './errors';
+import { ApiError, getErrorMessage, isApiError, isTransientError, NetworkError } from './errors';
 import { listNotes, readNote } from './generated';
 
 const NOTE_ID = '3f6c1f0e-7f0a-4f5e-9a51-2a3b4c5d6e7f';
@@ -127,5 +127,19 @@ describe('getErrorMessage', () => {
 describe('isApiError', () => {
   it('rejects other errors', () => {
     expect(isApiError(new Error('x'))).toBe(false);
+  });
+});
+
+describe('isTransientError', () => {
+  it.each([
+    [new NetworkError(new TypeError('x')), true],
+    [new ApiError(503, undefined, undefined), true],
+    [new ApiError(429, undefined, undefined), true],
+    [new ApiError(408, undefined, undefined), true],
+    [new ApiError(404, undefined, undefined), false],
+    [new ApiError(422, undefined, undefined), false],
+    [new Error('invalid response'), false],
+  ])('classifies %o as %s', (error, expected) => {
+    expect(isTransientError(error)).toBe(expected);
   });
 });
