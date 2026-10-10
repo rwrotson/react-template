@@ -1,15 +1,20 @@
 import type { Plugin } from 'vite';
 import { loadEnv } from 'vite';
 
+import { appConfigSchema } from '../src/shared/config/schema.ts';
+
 export const ENV_PREFIX = 'APP_';
 
-/** Builds the `config.js` body that exposes `APP_*` variables to the browser without the prefix. */
+// Only settings declared in the schema reach the browser; other `APP_*` variables stay private.
+const CONFIG_KEYS = Object.keys(appConfigSchema.shape).sort();
+
+/** Builds the `config.js` body that exposes the schema's `APP_*` settings to the browser without the prefix. */
 export function renderRuntimeConfig(env: Record<string, string | undefined>): string {
   const values: Record<string, string> = {};
-  for (const key of Object.keys(env).sort()) {
-    const value = env[key];
-    if (key.startsWith(ENV_PREFIX) && value !== undefined) {
-      values[key.slice(ENV_PREFIX.length)] = value;
+  for (const key of CONFIG_KEYS) {
+    const value = env[`${ENV_PREFIX}${key}`];
+    if (value !== undefined) {
+      values[key] = value;
     }
   }
   // Escape `<` so a value cannot close the surrounding script element.
@@ -18,7 +23,7 @@ export function renderRuntimeConfig(env: Record<string, string | undefined>): st
 }
 
 /**
- * Serves `/config.js` from `APP_*` variables in `.env` files and the process environment for the
+ * Serves `/config.js` from the schema's `APP_*` settings in `.env` files and the process environment for the
  * dev and preview servers. Mocks are enabled unless `APP_ENABLE_MOCKS` is set. The production image
  * writes the same file from the container environment at startup.
  */

@@ -46,7 +46,7 @@ Each layer imports only from the layers below it, and only through the slice's `
 
 ## Configuration
 
-Runtime settings are `APP_*` environment variables, delivered to the browser as `/config.js`. The same image therefore runs in every environment. The container refuses to start with an invalid `APP_API_BASE_URL`, and the app shows an error instead of starting with defaults when `/config.js` does not load. See [.env.example](.env.example) and the generated configuration page (`pnpm docs`).
+Runtime settings are the `APP_*` environment variables declared in the config schema, delivered to the browser as `/config.js`; other variables are not published. The same image therefore runs in every environment. The container refuses to start with an invalid `APP_API_BASE_URL`, and the app shows an error instead of starting with defaults when `/config.js` does not load. See [.env.example](.env.example) and the generated configuration page (`pnpm docs`).
 
 | Variable           | Default                             | Purpose                     |
 | ------------------ | ----------------------------------- | --------------------------- |

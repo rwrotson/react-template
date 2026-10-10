@@ -12,7 +12,7 @@ The `Dockerfile` has these stages:
 The production image:
 
 - Serves the SPA with a fallback to `index.html` for client-side routes (paths without a file extension; a missing file is a `404`), `/healthz` for health checks, and immutable caching for hashed `/assets/*`.
-- Writes `/config.js` from `APP_*` variables at startup (`docker/entrypoint.d/16-runtime-config.envsh`). One image therefore works in every environment. See [Configuration](./configuration.md).
+- Writes `/config.js` from the `APP_*` settings declared in the config schema at startup (`docker/entrypoint.d/16-runtime-config.envsh`). One image therefore works in every environment. See [Configuration](./configuration.md).
 - Refuses to start when `APP_API_BASE_URL` is not empty or an `http(s)` origin without a path, query, or fragment. The browser applies the same rule and shows the error instead of starting.
 - Sends a strict Content Security Policy and other security headers (`docker/nginx/templates/snippets/security-headers.conf.template`). `connect-src` includes `APP_API_BASE_URL` when it is set. HSTS belongs on the TLS-terminating proxy.
 - Renders nginx templates into `/tmp`, so it runs with a read-only root filesystem, `cap_drop: ALL`, and `no-new-privileges`.

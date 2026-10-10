@@ -3,19 +3,25 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderRuntimeConfig, runtimeConfigPlugin } from './runtime-config';
 
 describe('renderRuntimeConfig', () => {
-  it('exposes APP_* variables without the prefix, sorted', () => {
+  it('exposes schema settings without the prefix, sorted', () => {
     expect(
       renderRuntimeConfig({
         APP_LOG_LEVEL: 'debug',
         HOME: '/root',
         APP_API_BASE_URL: 'https://x',
-        APP_EMPTY: undefined,
+        APP_LOG_FORMAT: undefined,
       }),
     ).toBe('window.__APP_CONFIG__ = {"API_BASE_URL":"https://x","LOG_LEVEL":"debug"};\n');
   });
 
+  it('does not expose APP_* variables missing from the schema', () => {
+    expect(renderRuntimeConfig({ APP_TOKEN: 'secret', APP_LOG_LEVEL: 'info' })).toBe(
+      'window.__APP_CONFIG__ = {"LOG_LEVEL":"info"};\n',
+    );
+  });
+
   it('escapes characters that could close the script element', () => {
-    expect(renderRuntimeConfig({ APP_X: '</script>' })).toContain('"\\u003c/script>"');
+    expect(renderRuntimeConfig({ APP_LOG_LEVEL: '</script>' })).toContain('"\\u003c/script>"');
   });
 });
 

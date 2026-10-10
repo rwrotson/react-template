@@ -1,6 +1,6 @@
 #!/bin/sh
 # Sourced by the nginx entrypoint before templates are rendered.
-# Writes /config.js from APP_* variables and exports CSP_CONNECT_SRC for the nginx template.
+# Writes /config.js from the APP_* settings in the schema and exports CSP_CONNECT_SRC for nginx.
 set -eu
 
 config_dir=${RUNTIME_CONFIG_DIR:-/tmp/runtime-config}
@@ -16,17 +16,17 @@ if ! awk 'BEGIN {
   exit 1
 fi
 
-# APP_* names without the prefix, sorted by name like scripts/runtime-config.ts. Values come from
-# ENVIRON, so newlines survive, and are escaped like JSON.stringify with `<` encoded for the script context.
-names=$(awk 'BEGIN { for (name in ENVIRON) if (name ~ /^APP_[A-Za-z0-9_]+$/) print name }' | LC_ALL=C sort)
-json=$(printf '%s\n' "$names" | awk '
+# Only the settings declared in src/shared/config/schema.ts, sorted like scripts/runtime-config.ts;
+# other APP_* variables never reach the browser. Unset names are skipped. Values come from ENVIRON,
+# so newlines survive, and are escaped like JSON.stringify with `<` encoded for the script context.
+json=$(printf '%s\n' APP_API_BASE_URL APP_ENABLE_MOCKS APP_LOG_FORMAT APP_LOG_LEVEL | awk '
   BEGIN {
     for (i = 1; i < 32; i++) escape[sprintf("%c", i)] = sprintf("\\u%04x", i)
     escape["\b"] = "\\b"; escape["\t"] = "\\t"; escape["\n"] = "\\n"
     escape["\f"] = "\\f"; escape["\r"] = "\\r"
     escape["\\"] = "\\\\"; escape["\""] = "\\\""; escape["<"] = "\\u003c"
   }
-  $0 != "" {
+  $0 in ENVIRON {
     value = ENVIRON[$0]
     encoded = ""
     for (i = 1; i <= length(value); i++) {

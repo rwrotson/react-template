@@ -5,7 +5,7 @@ const API_ORIGIN = /^(https?:\/\/([A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]+)?\/
 
 /**
  * Runtime configuration read from `window.__APP_CONFIG__`. Keys are `APP_*` environment variables
- * without the prefix; values arrive as strings.
+ * without the prefix; only these keys are published, and values arrive as strings.
  */
 export const appConfigSchema = z.object({
   API_BASE_URL: z

@@ -49,14 +49,29 @@ describe('container runtime config entrypoint', () => {
     const env = {
       APP_LOG_LEVEL: 'debug',
       APP_API_BASE_URL: 'https://api.example.com/',
-      APP_EMPTY: '',
-      APP_X: 'multi\nAPP_FAKE=line\ttab\r\u0001\u001f"quote" \\back </script> ünïcode',
+      APP_ENABLE_MOCKS: '',
+      APP_LOG_FORMAT: 'multi\nAPP_FAKE=line\ttab\r\u0001\u001f"quote" \\back </script> ünïcode',
     };
 
     const { status, configJs } = runEntrypoint(env);
 
     expect(status).toBe(0);
     expect(configJs).toBe(renderRuntimeConfig(env));
+  });
+
+  it('publishes every schema setting and nothing else', () => {
+    const settings = Object.fromEntries(
+      Object.keys(appConfigSchema.shape).map((key) => [`APP_${key}`, '']),
+    );
+
+    const { status, configJs } = runEntrypoint({ ...settings, APP_TOKEN: 'secret' });
+
+    expect(status).toBe(0);
+    expect(configJs).toBe(renderRuntimeConfig(settings));
+    for (const key of Object.keys(appConfigSchema.shape)) {
+      expect(configJs).toContain(`"${key}":""`);
+    }
+    expect(configJs).not.toContain('TOKEN');
   });
 
   it('allows the API origin in connect-src', () => {
