@@ -42,8 +42,8 @@ export default defineConfig(({ mode }) => {
     preview: { port: 4173, strictPort: true, headers: readSecurityHeaders() },
     build: {
       target: 'es2024',
-      // Maps are generated for error tracking uploads but not referenced from the bundle.
-      sourcemap: 'hidden',
+      // Set to 'hidden' when an error tracker uploads source maps; the image build deletes them.
+      sourcemap: false,
       rolldownOptions: {
         output: {
           // Long-lived vendor chunks keep their hash across application releases.

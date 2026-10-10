@@ -6,7 +6,7 @@ The `Dockerfile` has these stages:
 
 - `deps`: installs packages with pnpm.
 - `development`: runs the Vite dev server, for `compose.dev.yml`.
-- `build`: bundles the app with `vite build` and removes source maps.
+- `build`: bundles the app with `vite build`. Source maps are off; set `build.sourcemap: 'hidden'` in `vite.config.ts` when an error tracker uploads them in CI. The image build deletes any `.map` files.
 - `production`: unprivileged nginx (UID 101, port 8080).
 
 The production image:

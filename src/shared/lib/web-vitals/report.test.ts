@@ -10,13 +10,13 @@ describe('reportWebVitals', () => {
     const sink = { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() };
     const metric = { name: 'LCP', value: 1200, rating: 'good', id: 'v1' } as Metric;
 
-    reportWebVitals(createLogger({ level: 'info', format: 'console', sink }), [
+    reportWebVitals(createLogger({ level: 'debug', format: 'console', sink }), [
       (callback) => {
         callback(metric);
       },
     ]);
 
-    expect(sink.info).toHaveBeenCalledWith('[info] web-vital', {
+    expect(sink.debug).toHaveBeenCalledWith('[debug] web-vital', {
       name: 'LCP',
       value: 1200,
       rating: 'good',

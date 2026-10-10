@@ -18,7 +18,7 @@ CMD ["pnpm", "exec", "vite", "--host", "0.0.0.0"]
 
 FROM deps AS build
 COPY . .
-# Type checking and tests run in CI; the image only bundles. Source maps stay out of the image.
+# Type checking and tests run in CI; the image only bundles. Source maps, if enabled, stay out of the image.
 RUN pnpm exec vite build && find dist -name '*.map' -delete
 
 FROM ${NGINX_IMAGE} AS production
