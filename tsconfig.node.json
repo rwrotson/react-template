@@ -10,6 +10,7 @@
   "include": [
     "types",
     "src/shared/config/schema.ts",
+    "src/shared/config/app-name.ts",
     "*.config.ts",
     "plopfile.ts",
     "scripts",

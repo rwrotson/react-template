@@ -42,7 +42,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 1. Rename the project. `git grep -n -e 'React App' -e react-app -e react-template -e rwrotson -e 'Igor Lashkov'` lists every occurrence:
    - Package and license: `name`, `description`, and `author` in `package.json`; `LICENSE`.
-   - App title: `index.html`, `APP_TITLE` in `src/app/router/router.tsx`, the heading in `src/pages/home/ui/home-page.tsx`, and the titles expected by `src/app/app.test.tsx` and `e2e/navigation.spec.ts`.
+   - App name: `APP_NAME` in `src/shared/config/app-name.ts`. The document title, the home page heading, `index.html` (`%APP_NAME%`), and the tests use it; also update the `description` meta tag in `index.html`.
    - Image names: `compose.yml`, `compose.dev.yml` (including the backend image), the `react-app:ci` tag in `.github/workflows/ci.yml`, the `LABEL` in `Dockerfile`, and the commands in `docs/deployment.md`.
    - Documentation: `README.md`, `docs/index.md`, `docs/.vitepress/config.ts`, and the backend links in `docs/architecture.md` and `docs/deployment.md`.
 2. Replace `openapi/openapi.json` with your backend's schema and run `pnpm api:generate`.

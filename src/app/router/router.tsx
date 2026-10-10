@@ -9,17 +9,16 @@ import {
 import { noteQueries } from '@/entities/note';
 import { HomePage } from '@/pages/home';
 import { NotFoundPage } from '@/pages/not-found';
+import { APP_NAME } from '@/shared/config';
 import { Spinner } from '@/shared/ui';
 
 import type { AppDependencies } from '../composition/dependencies';
 import { RootLayout } from '../layouts/root-layout';
 import { RouteError } from '../layouts/route-error';
 
-const APP_TITLE = 'React App';
-
 /** `head` option that sets the document title; the deepest matched route wins. */
 const title = (page?: string) => () => ({
-  meta: [{ title: page === undefined ? APP_TITLE : `${page} · ${APP_TITLE}` }],
+  meta: [{ title: page === undefined ? APP_NAME : `${page} · ${APP_NAME}` }],
 });
 
 /** Values available to route loaders and `beforeLoad`: the application dependencies. */

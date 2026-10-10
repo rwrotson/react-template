@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createFakeNoteRepository } from '@/entities/note/testing';
+import { APP_NAME } from '@/shared/config';
 import { createNoopLogger, type Logger } from '@/shared/lib/logger';
 import { createTestQueryClient } from '@/shared/testing';
 
@@ -27,15 +28,15 @@ describe('App', () => {
   it('renders the home page and navigates to notes', async () => {
     renderApp('/');
 
-    expect(await screen.findByRole('heading', { name: 'React App' })).toBeVisible();
-    expect(document.title).toBe('React App');
+    expect(await screen.findByRole('heading', { name: APP_NAME })).toBeVisible();
+    expect(document.title).toBe(APP_NAME);
     await userEvent.click(screen.getByRole('link', { name: 'Open notes' }));
 
     expect(await screen.findByRole('heading', { name: 'Notes' })).toBeVisible();
     expect(await screen.findByRole('article', { name: 'Buy milk' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Notes' })).toHaveAttribute('data-status', 'active');
     await waitFor(() => {
-      expect(document.title).toBe('Notes · React App');
+      expect(document.title).toBe(`Notes · ${APP_NAME}`);
     });
   });
 
@@ -75,7 +76,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeVisible();
     await waitFor(() => {
-      expect(document.title).toBe('Page not found · React App');
+      expect(document.title).toBe(`Page not found · ${APP_NAME}`);
     });
   });
 

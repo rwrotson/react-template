@@ -5,8 +5,10 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { msw } from 'msw/vite';
 import { defineConfig, loadEnv } from 'vite';
 
+import { escapeHtml } from './scripts/html.ts';
 import { runtimeConfigPlugin } from './scripts/runtime-config.ts';
 import { readSecurityHeaders } from './scripts/security-headers.ts';
+import { APP_NAME } from './src/shared/config/app-name.ts';
 
 export default defineConfig(({ mode }) => {
   // Backend used by the dev server when mocks are disabled (`APP_ENABLE_MOCKS=false`).
@@ -19,6 +21,10 @@ export default defineConfig(({ mode }) => {
       // React Compiler memoization adds branches that distort test coverage; tests run uncompiled.
       mode === 'test' ? null : babel({ presets: [reactCompilerPreset()] }),
       runtimeConfigPlugin(),
+      {
+        name: 'app-name',
+        transformIndexHtml: (html) => html.replaceAll('%APP_NAME%', escapeHtml(APP_NAME)),
+      },
       // Serves and emits the MSW worker script; mocks start only when `APP_ENABLE_MOCKS` is true.
       msw({ mode: 'worker-only' }),
     ],

@@ -1,14 +1,15 @@
 import { expect, test } from './fixtures';
+import { APP_NAME } from '../src/shared/config/app-name.ts';
 
 test('navigates from home to notes', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'React App' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: APP_NAME })).toBeVisible();
   await page.getByRole('link', { name: 'Open notes' }).click();
 
   await expect(page).toHaveURL('/notes');
   await expect(page.getByRole('heading', { name: 'Notes' })).toBeVisible();
-  await expect(page).toHaveTitle('Notes · React App');
+  await expect(page).toHaveTitle(`Notes · ${APP_NAME}`);
 });
 
 test('serves deep links and shows not found for unknown URLs', async ({ page }) => {
@@ -17,7 +18,7 @@ test('serves deep links and shows not found for unknown URLs', async ({ page }) 
 
   await page.goto('/does-not-exist');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
-  await expect(page).toHaveTitle('Page not found · React App');
+  await expect(page).toHaveTitle(`Page not found · ${APP_NAME}`);
 });
 
 test('switches the color theme', async ({ page }) => {
