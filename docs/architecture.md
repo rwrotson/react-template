@@ -93,5 +93,5 @@ Generate the structure with `pnpm gen` (plop), then fill it in:
 
 1. Put domain types, the port, and query options in `entities/<name>/model`, and the adapter in `entities/<name>/api`. Add it to the composition root.
 2. Put interactions in `features/<verb>-<noun>/` and composite blocks in `widgets/<name>/`.
-3. Add the page in `pages/<name>/` and register the route in `app/router/router.tsx`. Use `lazyRouteComponent` for pages that are not needed on first load.
+3. Add the page in `pages/<name>/` and register the route in `app/router/router.tsx` with a `head` title. Use `lazyRouteComponent` for pages that are not needed on first load. To fetch in parallel with the page chunk, prefetch the entity's query options in the route `loader` and swallow errors, so the widget shows them. Add any repository the loader needs to `RouterContext`.
 4. Export only what other layers need from `index.ts`.

@@ -8,6 +8,7 @@ test('navigates from home to notes', async ({ page }) => {
 
   await expect(page).toHaveURL('/notes');
   await expect(page.getByRole('heading', { name: 'Notes' })).toBeVisible();
+  await expect(page).toHaveTitle('Notes · React App');
 });
 
 test('serves deep links and shows not found for unknown URLs', async ({ page }) => {
@@ -16,6 +17,7 @@ test('serves deep links and shows not found for unknown URLs', async ({ page }) 
 
   await page.goto('/does-not-exist');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page).toHaveTitle('Page not found · React App');
 });
 
 test('switches the color theme', async ({ page }) => {

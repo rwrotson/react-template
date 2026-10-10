@@ -1,4 +1,4 @@
-import { Link, Outlet } from '@tanstack/react-router';
+import { HeadContent, Link, Outlet } from '@tanstack/react-router';
 import { lazy, type ReactNode, Suspense } from 'react';
 
 import { ThemeSelect, useApplyTheme } from '@/features/toggle-theme';
@@ -13,6 +13,8 @@ export function RootLayout(): ReactNode {
   useApplyTheme();
   return (
     <div className={styles.shell}>
+      {/* React hoists the route's <title> into <head>. */}
+      <HeadContent />
       <header className={styles.header}>
         <nav className={styles.nav} aria-label="Main">
           <Link to="/" className={styles.link} activeOptions={{ exact: true }}>

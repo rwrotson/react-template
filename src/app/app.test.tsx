@@ -1,5 +1,5 @@
 import { createMemoryHistory } from '@tanstack/react-router';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -8,7 +8,7 @@ import { createNoopLogger, type Logger } from '@/shared/lib/logger';
 import { createTestQueryClient } from '@/shared/testing';
 
 import { App } from './app';
-import type { AppDependencies } from './composition/dependencies';
+import { type AppDependencies, createQueryClient } from './composition/dependencies';
 
 function renderApp(path: string, overrides: Partial<AppDependencies> = {}): AppDependencies {
   const dependencies: AppDependencies = {
@@ -28,11 +28,15 @@ describe('App', () => {
     renderApp('/');
 
     expect(await screen.findByRole('heading', { name: 'React App' })).toBeVisible();
+    expect(document.title).toBe('React App');
     await userEvent.click(screen.getByRole('link', { name: 'Open notes' }));
 
     expect(await screen.findByRole('heading', { name: 'Notes' })).toBeVisible();
     expect(await screen.findByRole('article', { name: 'Buy milk' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Notes' })).toHaveAttribute('data-status', 'active');
+    await waitFor(() => {
+      expect(document.title).toBe('Notes · React App');
+    });
   });
 
   it('creates a note on the notes page', async () => {
@@ -44,10 +48,35 @@ describe('App', () => {
     expect(await screen.findByRole('article', { name: 'Call mom' })).toBeVisible();
   });
 
+  it('prefetches notes in the route loader without a second request', async () => {
+    const repository = createFakeNoteRepository([{ id: '1', content: 'Buy milk' }]);
+    const list = vi.spyOn(repository, 'list');
+    // The production client: the prefetched data stays fresh when the widget mounts.
+    renderApp('/notes', {
+      noteRepository: repository,
+      queryClient: createQueryClient(createNoopLogger()),
+    });
+
+    expect(await screen.findByRole('article', { name: 'Buy milk' })).toBeVisible();
+    expect(list).toHaveBeenCalledOnce();
+  });
+
+  it('leaves failed prefetches to the notes list', async () => {
+    const repository = createFakeNoteRepository();
+    vi.spyOn(repository, 'list').mockRejectedValue(new Error('offline'));
+    renderApp('/notes', { noteRepository: repository });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load notes');
+    expect(screen.getByRole('heading', { name: 'Notes' })).toBeVisible();
+  });
+
   it('renders the not-found page for unknown URLs', async () => {
     renderApp('/missing');
 
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeVisible();
+    await waitFor(() => {
+      expect(document.title).toBe('Page not found · React App');
+    });
   });
 
   it('logs route errors and offers a retry', async () => {
