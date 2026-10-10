@@ -32,15 +32,33 @@ const severity: Record<LogLevel | 'silent', number> = {
   silent: Number.POSITIVE_INFINITY,
 };
 
-function serialize(value: unknown): unknown {
-  if (value instanceof Error) {
-    return { name: value.name, message: value.message, stack: value.stack };
-  }
-  return value;
+/** Error fields worth logging: own properties (`status`, `requestId`, ...) and the `cause` chain. */
+function serializeError(error: Error): Record<string, unknown> {
+  return {
+    name: error.name,
+    message: error.message,
+    stack: error.stack,
+    ...Object.fromEntries(Object.entries(error)),
+    ...(error.cause === undefined ? {} : { cause: error.cause }),
+  };
 }
 
-function normalize(context: LogContext): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(context).map(([key, value]) => [key, serialize(value)]));
+/** Serializes an entry; errors become objects, bigints strings, and repeated objects `[Circular]`. */
+function stringifyEntry(entry: Record<string, unknown>): string {
+  const seen = new WeakSet<object>();
+  return JSON.stringify(entry, (_key, value: unknown) => {
+    if (typeof value === 'bigint') {
+      return value.toString();
+    }
+    if (typeof value !== 'object' || value === null) {
+      return value;
+    }
+    if (seen.has(value)) {
+      return '[Circular]';
+    }
+    seen.add(value);
+    return value instanceof Error ? serializeError(value) : value;
+  });
 }
 
 /** Creates a logger that writes entries at or above `level` to `sink`. */
@@ -51,11 +69,17 @@ export function createLogger(options: LoggerOptions, bound: LogContext = {}): Lo
     if (severity[entryLevel] < severity[level]) {
       return;
     }
-    const fields = normalize({ ...bound, ...context });
+    const fields = { ...bound, ...context };
     if (format === 'json') {
-      sink[entryLevel](
-        JSON.stringify({ timestamp: now().toISOString(), level: entryLevel, message, ...fields }),
-      );
+      const entry = { timestamp: now().toISOString(), level: entryLevel, message };
+      let line: string;
+      try {
+        line = stringifyEntry({ ...entry, ...fields });
+      } catch (error) {
+        // A throwing `toJSON` must not break the error handling that called the logger.
+        line = JSON.stringify({ ...entry, serializationError: String(error) });
+      }
+      sink[entryLevel](line);
     } else if (Object.keys(fields).length > 0) {
       sink[entryLevel](`[${entryLevel}] ${message}`, fields);
     } else {

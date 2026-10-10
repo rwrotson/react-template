@@ -52,6 +52,60 @@ describe('createLogger', () => {
     });
   });
 
+  it('keeps error fields and causes in JSON format', () => {
+    const sink = createSink();
+    const cause = new TypeError('offline');
+    const error = Object.assign(new Error('failed', { cause }), { status: 503 });
+    createLogger({ level: 'info', format: 'json', sink, now }).error('request', { error });
+
+    const entry: unknown = JSON.parse(String(sink.error.mock.calls[0]?.[0]));
+    expect(entry).toMatchObject({
+      error: {
+        name: 'Error',
+        message: 'failed',
+        status: 503,
+        cause: { name: 'TypeError', message: 'offline' },
+      },
+    });
+  });
+
+  it('writes circular references and bigints in JSON format', () => {
+    const sink = createSink();
+    const node: Record<string, unknown> = { id: 1n };
+    node['self'] = node;
+    createLogger({ level: 'info', format: 'json', sink, now }).info('graph', { node });
+
+    const entry: unknown = JSON.parse(String(sink.info.mock.calls[0]?.[0]));
+    expect(entry).toMatchObject({ node: { id: '1', self: '[Circular]' } });
+  });
+
+  it('reports values that cannot be serialized instead of throwing', () => {
+    const sink = createSink();
+    const value = {
+      toJSON: () => {
+        throw new Error('no JSON');
+      },
+    };
+    createLogger({ level: 'info', format: 'json', sink, now }).info('odd', { value });
+
+    const entry: unknown = JSON.parse(String(sink.info.mock.calls[0]?.[0]));
+    expect(entry).toEqual({
+      timestamp: '2026-01-02T03:04:05.000Z',
+      level: 'info',
+      message: 'odd',
+      serializationError: 'Error: no JSON',
+    });
+  });
+
+  it('passes errors unchanged in console format', () => {
+    const sink = createSink();
+    const error = new Error('boom');
+    createLogger({ level: 'error', format: 'console', sink }).error('failed', { error });
+
+    expect(sink.error).toHaveBeenCalledWith('[error] failed', { error });
+    expect(sink.error.mock.calls[0]?.[1]).toHaveProperty('error', error);
+  });
+
   it('adds bound context to child loggers', () => {
     const sink = createSink();
     const logger = createLogger({ level: 'info', format: 'console', sink }).child({
