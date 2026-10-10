@@ -1,4 +1,3 @@
-import type { QueryClient } from '@tanstack/react-query';
 import {
   createRootRouteWithContext,
   createRoute,
@@ -7,11 +6,12 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router';
 
-import { type NoteRepository, noteQueries } from '@/entities/note';
+import { noteQueries } from '@/entities/note';
 import { HomePage } from '@/pages/home';
 import { NotFoundPage } from '@/pages/not-found';
 import { Spinner } from '@/shared/ui';
 
+import type { AppDependencies } from '../composition/dependencies';
 import { RootLayout } from '../layouts/root-layout';
 import { RouteError } from '../layouts/route-error';
 
@@ -22,11 +22,8 @@ const title = (page?: string) => () => ({
   meta: [{ title: page === undefined ? APP_TITLE : `${page} · ${APP_TITLE}` }],
 });
 
-/** Values available to route loaders and `beforeLoad`; `App` fills it from the dependencies. */
-export interface RouterContext {
-  readonly queryClient: QueryClient;
-  readonly noteRepository: NoteRepository;
-}
+/** Values available to route loaders and `beforeLoad`: the application dependencies. */
+export type RouterContext = AppDependencies;
 
 const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,

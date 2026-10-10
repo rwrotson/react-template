@@ -13,12 +13,7 @@ export function App({
   readonly dependencies: AppDependencies;
   readonly history?: RouterHistory;
 }): ReactNode {
-  const [router] = useState(() =>
-    createAppRouter(
-      { queryClient: dependencies.queryClient, noteRepository: dependencies.noteRepository },
-      history,
-    ),
-  );
+  const [router] = useState(() => createAppRouter(dependencies, history));
   return (
     <AppProviders dependencies={dependencies}>
       <RouterProvider router={router} />
