@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { NOTE_MAX_LENGTH, type NoteRepository, NoteRepositoryProvider } from '@/entities/note';
 import { createFakeNoteRepository } from '@/entities/note/testing';
+import { ApiError, NetworkError } from '@/shared/api';
 import { createQueryWrapper } from '@/shared/testing';
 
 import { CreateNoteForm } from './create-note-form';
@@ -61,15 +62,26 @@ describe('CreateNoteForm', () => {
     expect(await screen.findByText(/Keep it under/)).toBeVisible();
   });
 
-  it('reports a failed save and keeps the input', async () => {
+  it.each([
+    [new NetworkError(new TypeError('Failed to fetch')), 'Could not reach the server'],
+    [
+      new ApiError(
+        422,
+        { title: 'Unprocessable', status: 422, detail: 'Note is a duplicate' },
+        'id',
+      ),
+      'Note is a duplicate',
+    ],
+    [new Error('boom'), 'Something unexpected happened'],
+  ])('reports a failed save (%o) and keeps the input', async (error, message) => {
     const repository = createFakeNoteRepository();
-    vi.spyOn(repository, 'create').mockRejectedValue(new Error('offline'));
+    vi.spyOn(repository, 'create').mockRejectedValue(error);
     renderForm(repository);
 
     await userEvent.type(textbox(), 'Buy milk');
     await submit();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the note');
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
     expect(textbox()).toHaveValue('Buy milk');
   });
 });

@@ -2,6 +2,7 @@ import { useForm } from '@tanstack/react-form';
 import type { ReactNode } from 'react';
 
 import { NOTE_MAX_LENGTH } from '@/entities/note';
+import { getErrorMessage } from '@/shared/api';
 import { Button, TextAreaField } from '@/shared/ui';
 
 import styles from './create-note-form.module.css';
@@ -46,7 +47,7 @@ export function CreateNoteForm(): ReactNode {
       </form.Field>
       {createNote.isError && (
         <p role="alert" className={styles.error}>
-          Could not save the note. Try again.
+          {getErrorMessage(createNote.error)}
         </p>
       )}
       <form.Subscribe selector={(state) => state.isSubmitting}>
