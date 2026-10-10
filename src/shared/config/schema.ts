@@ -31,10 +31,14 @@ export const appConfigSchema = z.object({
     ),
 });
 
-/** Validated runtime configuration. */
-export interface AppConfig {
-  readonly apiBaseUrl: string;
-  readonly logLevel: z.infer<typeof appConfigSchema>['LOG_LEVEL'];
-  readonly logFormat: z.infer<typeof appConfigSchema>['LOG_FORMAT'];
-  readonly enableMocks: boolean;
-}
+/** `API_BASE_URL` → `apiBaseUrl`. */
+type CamelCase<Key extends string> = Key extends `${infer Head}_${infer Tail}`
+  ? `${Lowercase<Head>}${Capitalize<CamelCase<Tail>>}`
+  : Lowercase<Key>;
+
+type RawAppConfig = z.output<typeof appConfigSchema>;
+
+/** Validated runtime configuration: the schema output with camelCase keys. */
+export type AppConfig = {
+  readonly [Key in keyof RawAppConfig as CamelCase<Key>]: RawAppConfig[Key];
+};

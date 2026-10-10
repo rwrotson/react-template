@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { InvalidConfigError, readAppConfig } from './read-config';
+import type { AppConfig } from './schema';
 
 describe('readAppConfig', () => {
   it('uses defaults for missing values', () => {
@@ -10,6 +11,21 @@ describe('readAppConfig', () => {
       logFormat: 'console',
       enableMocks: false,
     });
+  });
+
+  it('derives camelCase keys from the schema', () => {
+    expect(Object.keys(readAppConfig({})).sort()).toEqual([
+      'apiBaseUrl',
+      'enableMocks',
+      'logFormat',
+      'logLevel',
+    ]);
+    expectTypeOf<AppConfig>().toEqualTypeOf<{
+      readonly apiBaseUrl: string;
+      readonly logLevel: 'debug' | 'info' | 'warn' | 'error' | 'silent';
+      readonly logFormat: 'console' | 'json';
+      readonly enableMocks: boolean;
+    }>();
   });
 
   it('rejects a missing global, as when /config.js did not load', () => {

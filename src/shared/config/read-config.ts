@@ -7,6 +7,9 @@ export class InvalidConfigError extends Error {
   override readonly name = 'InvalidConfigError';
 }
 
+const toCamelCase = (key: string): string =>
+  key.toLowerCase().replaceAll(/_([a-z0-9])/g, (_match, char: string) => char.toUpperCase());
+
 /** Validates raw runtime configuration, by default the one written by `/config.js`. */
 export function readAppConfig(raw: unknown = window.__APP_CONFIG__): AppConfig {
   if (raw === undefined) {
@@ -18,11 +21,9 @@ export function readAppConfig(raw: unknown = window.__APP_CONFIG__): AppConfig {
       `Invalid runtime configuration:\n${z.prettifyError(result.error)}`,
     );
   }
-  const values = result.data;
-  return {
-    apiBaseUrl: values.API_BASE_URL.replace(/\/+$/, ''),
-    logLevel: values.LOG_LEVEL,
-    logFormat: values.LOG_FORMAT,
-    enableMocks: values.ENABLE_MOCKS,
-  };
+  const values = { ...result.data, API_BASE_URL: result.data.API_BASE_URL.replace(/\/+$/, '') };
+  // The keys follow `CamelCase` in the `AppConfig` type.
+  return Object.fromEntries(
+    Object.entries(values).map(([key, value]) => [toCamelCase(key), value]),
+  ) as AppConfig;
 }
