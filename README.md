@@ -24,6 +24,8 @@ pnpm dev              # http://localhost:5173, API mocked by MSW
 pnpm check            # everything CI checks except E2E, build, and scans
 ```
 
+The notes example runs on MSW mocks that implement the whole of `openapi/openapi.json`. The production image serves no API: set `APP_ENABLE_MOCKS=true` to try it, and see [deployment](docs/deployment.md#api) for connecting a real backend.
+
 ## Layout
 
 ```

@@ -19,8 +19,18 @@ The production image:
 
 ```bash
 docker build -t react-app .
-docker run --rm -p 8080:8080 -e APP_API_BASE_URL=https://api.example.com react-app
+docker run --rm -p 8080:8080 -e APP_ENABLE_MOCKS=true react-app                      # demo with MSW
+docker run --rm -p 8080:8080 -e APP_API_BASE_URL=https://api.example.com react-app   # real API
 ```
+
+## API
+
+The image serves no API, and mocks are disabled by default. A deployment needs a backend that implements `openapi/openapi.json`, reached in one of two ways:
+
+- `APP_API_BASE_URL` set to the API origin. The backend must allow the page origin through CORS.
+- `APP_API_BASE_URL` empty and a reverse proxy in front of nginx that routes `/api` to the backend.
+
+Requests that reach nginx under `/api/` get a `404` problem response instead of the SPA fallback, so a missing route shows an error rather than an HTML page. [fastapi-template](https://github.com/rwrotson/fastapi-template) implements only part of the contract: creating and reading notes, without listing and deleting.
 
 ## Compose
 

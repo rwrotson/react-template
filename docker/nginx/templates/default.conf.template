@@ -27,6 +27,15 @@ server {
         include /tmp/nginx/snippets/security-headers.conf;
     }
 
+    # The image serves no API. Without this, API calls would get index.html from the SPA fallback.
+    # A reverse proxy in front of nginx that routes /api to the backend handles these requests first.
+    location /api/ {
+        default_type application/problem+json;
+        add_header Cache-Control "no-store" always;
+        include /tmp/nginx/snippets/security-headers.conf;
+        return 404 '{"title":"Not Found","status":404,"detail":"No API is available at this address."}';
+    }
+
     # Content-hashed bundles never change.
     location /assets/ {
         try_files $uri =404;
