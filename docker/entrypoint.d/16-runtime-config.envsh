@@ -7,12 +7,19 @@ config_dir=${RUNTIME_CONFIG_DIR:-/tmp/runtime-config}
 # NGINX_ENVSUBST_OUTPUT_DIR must exist before 20-envsubst-on-templates.sh runs.
 mkdir -p "$config_dir" "$NGINX_ENVSUBST_OUTPUT_DIR"
 
-# The value goes into the CSP, so only an origin is accepted; same rule as src/shared/config/schema.ts.
+# The value goes into the CSP, so only an origin with a port in 1-65535 is accepted; same rule as
+# src/shared/config/schema.ts.
 if ! awk 'BEGIN {
   value = ENVIRON["APP_API_BASE_URL"]
-  exit !(value == "" || value ~ "^https?://([A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(:[0-9]+)?/?$")
+  if (value == "") exit 0
+  if (value !~ "^https?://([A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(:[0-9]+)?/?$") exit 1
+  port = value
+  sub(/\/$/, "", port)
+  if (port !~ /:[0-9]+$/) exit 0
+  sub(/.*:/, "", port)
+  exit !(port + 0 >= 1 && port + 0 <= 65535)
 }'; then
-  echo "APP_API_BASE_URL must be empty or an http(s) origin without a path, query, or fragment" >&2
+  echo "APP_API_BASE_URL must be empty or an http(s) origin with a port in 1-65535 and no path, query, or fragment" >&2
   exit 1
 fi
 

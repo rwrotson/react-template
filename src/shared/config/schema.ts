@@ -1,7 +1,20 @@
 import * as z from 'zod';
 
-// Empty or an origin, as in docker/entrypoint.d/16-runtime-config.envsh: the value goes into the CSP.
-const API_ORIGIN = /^(https?:\/\/([A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]+)?\/?)?$/;
+const API_ORIGIN = /^https?:\/\/(?:[A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(?::([0-9]+))?\/?$/;
+
+// Empty or an origin with a port in 1–65535, as in docker/entrypoint.d/16-runtime-config.envsh:
+// the value goes into the CSP.
+function isApiOrigin(value: string): boolean {
+  if (value === '') {
+    return true;
+  }
+  const match = API_ORIGIN.exec(value);
+  if (!match) {
+    return false;
+  }
+  const port = match[1] === undefined ? undefined : Number(match[1]);
+  return port === undefined || (port >= 1 && port <= 65535);
+}
 
 /**
  * Runtime configuration read from `window.__APP_CONFIG__`. Keys are `APP_*` environment variables
@@ -10,7 +23,10 @@ const API_ORIGIN = /^(https?:\/\/([A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]+)?\/
 export const appConfigSchema = z.object({
   API_BASE_URL: z
     .string()
-    .regex(API_ORIGIN, 'Expected an http(s) origin without a path, query, or fragment')
+    .refine(
+      isApiOrigin,
+      'Expected an http(s) origin with a port in 1–65535 and no path, query, or fragment',
+    )
     .default('')
     .describe(
       'Origin of the backend API without a path, for example `https://api.example.com`; empty uses the page origin',

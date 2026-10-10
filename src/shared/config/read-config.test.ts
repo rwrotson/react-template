@@ -70,6 +70,7 @@ describe('readAppConfig', () => {
     'https://x/api',
     'https://x?a',
     'https://x; script-src *',
+    'https://x:99999',
   ])('rejects the API base URL %s', (url) => {
     expect(() => readAppConfig({ API_BASE_URL: url })).toThrow(/API_BASE_URL/);
   });
