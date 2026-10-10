@@ -11,6 +11,8 @@ pnpm install       # also installs the Git hooks (lefthook)
 pnpm dev           # http://localhost:5173 with the API mocked by MSW
 ```
 
+Activate mise in your shell (`eval "$(mise activate zsh)"` in `~/.zshrc`) so `pnpm` and `node` are on `PATH`. Git hooks don't need this: `scripts/hooks-env.sh` loads the mise tools for them.
+
 To use a real backend, set `APP_ENABLE_MOCKS=false` in `.env`. The dev server proxies `/api` to `DEV_API_PROXY_TARGET`, which defaults to `http://localhost:8000`.
 
 ## Commands
