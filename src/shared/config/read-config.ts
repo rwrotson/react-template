@@ -9,7 +9,10 @@ export class InvalidConfigError extends Error {
 
 /** Validates raw runtime configuration, by default the one written by `/config.js`. */
 export function readAppConfig(raw: unknown = window.__APP_CONFIG__): AppConfig {
-  const result = appConfigSchema.safeParse(raw ?? {});
+  if (raw === undefined) {
+    throw new InvalidConfigError('Runtime configuration is missing: /config.js did not load');
+  }
+  const result = appConfigSchema.safeParse(raw);
   if (!result.success) {
     throw new InvalidConfigError(
       `Invalid runtime configuration:\n${z.prettifyError(result.error)}`,

@@ -12,8 +12,8 @@ describe('readAppConfig', () => {
     });
   });
 
-  it('treats a missing global as empty configuration', () => {
-    expect(readAppConfig(undefined).logLevel).toBe('info');
+  it('rejects a missing global, as when /config.js did not load', () => {
+    expect(() => readAppConfig(undefined)).toThrow(/config\.js did not load/);
   });
 
   it('reads the global written by config.js', () => {
@@ -39,6 +39,23 @@ describe('readAppConfig', () => {
       logFormat: 'json',
       enableMocks: true,
     });
+  });
+
+  it.each(['http://localhost:8000', 'https://[::1]:8443/', 'https://api.example.com'])(
+    'accepts the API origin %s',
+    (url) => {
+      expect(readAppConfig({ API_BASE_URL: url }).apiBaseUrl).toBe(url.replace(/\/$/, ''));
+    },
+  );
+
+  it.each([
+    'api.example.com',
+    'ftp://x',
+    'https://x/api',
+    'https://x?a',
+    'https://x; script-src *',
+  ])('rejects the API base URL %s', (url) => {
+    expect(() => readAppConfig({ API_BASE_URL: url })).toThrow(/API_BASE_URL/);
   });
 
   it('rejects invalid values with a readable message', () => {

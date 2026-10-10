@@ -44,14 +44,14 @@ Each layer imports only from the layers below it, and only through the slice's `
 
 ## Configuration
 
-Runtime settings are `APP_*` environment variables, delivered to the browser as `/config.js`. The same image therefore runs in every environment. See [.env.example](.env.example) and the generated configuration page (`pnpm docs`).
+Runtime settings are `APP_*` environment variables, delivered to the browser as `/config.js`. The same image therefore runs in every environment. The container refuses to start with an invalid `APP_API_BASE_URL`, and the app shows an error instead of starting with defaults when `/config.js` does not load. See [.env.example](.env.example) and the generated configuration page (`pnpm docs`).
 
-| Variable           | Default                             | Purpose                |
-| ------------------ | ----------------------------------- | ---------------------- |
-| `APP_API_BASE_URL` | page origin                         | Backend API origin     |
-| `APP_LOG_LEVEL`    | `info`                              | Browser log level      |
-| `APP_LOG_FORMAT`   | `console`                           | `console` or `json`    |
-| `APP_ENABLE_MOCKS` | `false` (`true` in dev and preview) | Serve the API from MSW |
+| Variable           | Default                             | Purpose                     |
+| ------------------ | ----------------------------------- | --------------------------- |
+| `APP_API_BASE_URL` | page origin                         | Backend API origin, no path |
+| `APP_LOG_LEVEL`    | `info`                              | Browser log level           |
+| `APP_LOG_FORMAT`   | `console`                           | `console` or `json`         |
+| `APP_ENABLE_MOCKS` | `false` (`true` in dev and preview) | Serve the API from MSW      |
 
 ## Documentation
 
