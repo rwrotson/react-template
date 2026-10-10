@@ -17,3 +17,9 @@ test-results
 *.log
 Dockerfile
 compose*.yml
+# Not needed to bundle the app; keeping them out preserves the build layer cache.
+docs
+e2e
+openapi
+plop
+**/*.md

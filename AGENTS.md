@@ -60,10 +60,10 @@ pnpm deps:audit                  # audit production dependencies
 - **`test`**: `pnpm test` with 90% coverage; uploads the coverage report.
 - **`e2e`**: Playwright in Chromium; uploads the report on failure.
 - **`lowest`**: installs with `--resolution-mode=lowest-direct` and no lockfile, then runs `typecheck` and `test:fast`.
-- **`build`**: `pnpm build`, `pnpm docs:build`, `pnpm deps:audit`, and a Trivy filesystem scan (CRITICAL/HIGH).
+- **`build`**: `vite build` (`quality` already type-checks), `pnpm docs:build`, `pnpm deps:audit`, and a Trivy filesystem scan (CRITICAL/HIGH).
 - **`image`**: builds the production image, smoke-tests it read-only, and scans it with Trivy.
 
-`.github/workflows/release.yml` runs on `v*` tags and manual dispatch. It runs CI, then pushes an amd64/arm64 image to GHCR and deploys the docs to GitHub Pages (`DOCS_BASE=/<repo>/`). Dependabot opens weekly grouped updates for npm, GitHub Actions (including the composite action), and Docker base images.
+`.github/workflows/release.yml` runs on `v*` tags and manual dispatch. It runs CI, scans the production image with Trivy, then pushes an amd64/arm64 image to GHCR and deploys the docs to GitHub Pages (`DOCS_BASE=/<repo>/`). Dependabot opens weekly grouped updates for npm, GitHub Actions (including the composite action), and Docker base images.
 
 ## Architecture
 

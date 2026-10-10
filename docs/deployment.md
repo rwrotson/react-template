@@ -41,7 +41,7 @@ APP_ENABLE_MOCKS=false docker compose -f compose.yml -f compose.dev.yml --profil
 Pushing a `v*` tag runs `.github/workflows/release.yml`:
 
 1. The full CI workflow.
-2. A multi-arch (amd64/arm64) image pushed to GHCR, tagged with the version, `major.minor`, and the commit SHA.
+2. A Trivy scan of the production image (CRITICAL/HIGH fail the release), then a multi-arch (amd64/arm64) image pushed to GHCR, tagged with the version, `major.minor`, and the commit SHA.
 3. The documentation site deployed to GitHub Pages.
 
 Pages must use **GitHub Actions** as its source, and the `github-pages` environment must allow `v*` tags. Updating the server is a manual step.
