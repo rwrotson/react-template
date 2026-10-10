@@ -1,20 +1,23 @@
-/* Design tokens. Components use only these variables for colors, spacing, radii, and type. */
+/*
+ * Design tokens. Components use only these variables for colors, spacing, radii, and type.
+ * Colors pick their light or dark value from `color-scheme`; `data-theme` overrides the system setting.
+ */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  --color-bg: #f7f7f8;
-  --color-surface: #fff;
-  --color-text: #1b1b1f;
-  --color-text-muted: #5c5f6a;
-  --color-border: #d9dae0;
-  --color-primary: #3b4fd8;
-  --color-primary-hover: #2f40b5;
-  --color-primary-contrast: #fff;
-  --color-danger: #c62f3b;
-  --color-danger-hover: #a52530;
-  --color-danger-contrast: #fff;
-  --color-focus: #3b4fd8;
-  --color-backdrop: rgb(0 0 0 / 40%);
+  --color-bg: light-dark(#f7f7f8, #121216);
+  --color-surface: light-dark(#fff, #1c1c22);
+  --color-text: light-dark(#1b1b1f, #ececf1);
+  --color-text-muted: light-dark(#5c5f6a, #a1a3ad);
+  --color-border: light-dark(#d9dae0, #34353d);
+  --color-primary: light-dark(#3b4fd8, #8b99ff);
+  --color-primary-hover: light-dark(#2f40b5, #a6b1ff);
+  --color-primary-contrast: light-dark(#fff, #121216);
+  --color-danger: light-dark(#c62f3b, #ff7b84);
+  --color-danger-hover: light-dark(#a52530, #ff99a0);
+  --color-danger-contrast: light-dark(#fff, #121216);
+  --color-focus: light-dark(#3b4fd8, #8b99ff);
+  --color-backdrop: light-dark(rgb(0 0 0 / 40%), rgb(0 0 0 / 60%));
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -41,40 +44,10 @@
   --duration-fast: 120ms;
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-
-  --color-bg: #121216;
-  --color-surface: #1c1c22;
-  --color-text: #ececf1;
-  --color-text-muted: #a1a3ad;
-  --color-border: #34353d;
-  --color-primary: #8b99ff;
-  --color-primary-hover: #a6b1ff;
-  --color-primary-contrast: #121216;
-  --color-danger: #ff7b84;
-  --color-danger-hover: #ff99a0;
-  --color-danger-contrast: #121216;
-  --color-focus: #8b99ff;
-  --color-backdrop: rgb(0 0 0 / 60%);
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-
-    --color-bg: #121216;
-    --color-surface: #1c1c22;
-    --color-text: #ececf1;
-    --color-text-muted: #a1a3ad;
-    --color-border: #34353d;
-    --color-primary: #8b99ff;
-    --color-primary-hover: #a6b1ff;
-    --color-primary-contrast: #121216;
-    --color-danger: #ff7b84;
-    --color-danger-hover: #ff99a0;
-    --color-danger-contrast: #121216;
-    --color-focus: #8b99ff;
-    --color-backdrop: rgb(0 0 0 / 60%);
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }

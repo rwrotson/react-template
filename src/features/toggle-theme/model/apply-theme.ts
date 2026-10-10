@@ -11,6 +11,11 @@ export function applyTheme(theme: Theme, root: HTMLElement = document.documentEl
   }
 }
 
+/** Applies the persisted theme before the first render, avoiding a flash of the system theme. */
+export function applyStoredTheme(): void {
+  applyTheme(useThemeStore.getState().theme);
+}
+
 /** Keeps the document theme in sync with the selected theme. */
 export function useApplyTheme(): void {
   const theme = useThemeStore((state) => state.theme);

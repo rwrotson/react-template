@@ -7,8 +7,9 @@ config_dir=/tmp/runtime-config
 # NGINX_ENVSUBST_OUTPUT_DIR must exist before 20-envsubst-on-templates.sh runs.
 mkdir -p "$config_dir" "$NGINX_ENVSUBST_OUTPUT_DIR"
 
-# APP_* names without the prefix; values are JSON-escaped and `<` is encoded for the script context.
-json=$(env | awk '
+# APP_* names without the prefix, sorted by name like scripts/runtime-config.ts; values are
+# JSON-escaped and `<` is encoded for the script context.
+json=$(env | LC_ALL=C sort -t = -k 1,1 | awk '
   /^APP_[A-Z0-9_]+=/ {
     key = substr($0, 5, index($0, "=") - 5)
     value = substr($0, index($0, "=") + 1)

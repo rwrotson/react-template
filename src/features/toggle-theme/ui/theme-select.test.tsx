@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { ThemeSelect } from './theme-select';
-import { applyTheme, useApplyTheme } from '../model/apply-theme';
+import { applyStoredTheme, applyTheme, useApplyTheme } from '../model/apply-theme';
 import { useThemeStore } from '../model/theme-store';
 
 afterEach(() => {
@@ -11,6 +11,7 @@ afterEach(() => {
     useThemeStore.getState().setTheme('system');
   });
   localStorage.clear();
+  delete document.documentElement.dataset['theme'];
 });
 
 describe('ThemeSelect', () => {
@@ -33,6 +34,14 @@ describe('applyTheme', () => {
 
     applyTheme('system', root);
     expect(root.dataset['theme']).toBeUndefined();
+  });
+
+  it('applies the stored theme', () => {
+    useThemeStore.setState({ theme: 'light' });
+
+    applyStoredTheme();
+
+    expect(document.documentElement.dataset['theme']).toBe('light');
   });
 
   it('follows the store', () => {
