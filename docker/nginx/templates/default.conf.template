@@ -45,8 +45,9 @@ server {
         include /tmp/nginx/snippets/security-headers.conf;
     }
 
-    # A missing file is a 404, not the SPA fallback; client-side routes have no file extension.
-    location ~ \.[A-Za-z0-9]+$ {
+    # A missing static file is a 404, not the SPA fallback. Other paths, including ones with dots
+    # (`/reports/v1.2`, `/users/a@example.com`), are client-side routes.
+    location ~* \.(?:html|js|mjs|css|map|json|txt|xml|webmanifest|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf)$ {
         try_files $uri =404;
         add_header Cache-Control "no-cache" always;
         include /tmp/nginx/snippets/security-headers.conf;

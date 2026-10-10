@@ -19,6 +19,12 @@ test('serves deep links and shows not found for unknown URLs', async ({ page }) 
   await page.goto('/does-not-exist');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
   await expect(page).toHaveTitle(`Page not found · ${APP_NAME}`);
+
+  // Dots in a segment do not make a route a static file.
+  for (const path of ['/reports/v1.2', '/users/alice@example.com']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  }
 });
 
 test('switches the color theme', async ({ page }) => {

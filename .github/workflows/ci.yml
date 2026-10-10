@@ -156,8 +156,10 @@ jobs:
           header http://localhost:8080/notes content-security-policy "default-src 'self'"
           asset=$(curl -fsS http://localhost:8080/ | grep -o '/assets/[^"]*\.js' | head -n 1)
           header "http://localhost:8080$asset" cache-control 'public, max-age=31536000, immutable'
-          # Missing files must not fall back to index.html either.
+          # Missing files must not fall back to index.html either; routes with dots must.
           test "$(curl -sS -o /dev/null -w '%{http_code}' http://localhost:8080/missing.js)" = 404
+          test "$(curl -sS -o /dev/null -w '%{http_code} %{content_type}' http://localhost:8080/reports/v1.2)" = \
+            '200 text/html; charset=utf-8'
           header http://localhost:8080/robots.txt content-type text/plain
           header http://localhost:8080/robots.txt cross-origin-resource-policy same-origin
           # API requests must not fall back to index.html.
