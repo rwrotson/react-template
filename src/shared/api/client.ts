@@ -1,4 +1,4 @@
-import { ApiError } from './errors';
+import { ApiError, NetworkError } from './errors';
 import { type Client, createClient, createConfig } from './generated/client';
 import { zProblem } from './generated/zod.gen';
 
@@ -15,7 +15,7 @@ export interface ApiClientOptions {
 
 /**
  * Creates an HTTP client for the generated SDK. Requests carry an `X-Request-ID`; error responses
- * are thrown as `ApiError`.
+ * are thrown as `ApiError` and failed `fetch` calls as `NetworkError`.
  */
 export function createApiClient(options: ApiClientOptions): ApiClient {
   const { baseUrl, createRequestId = () => crypto.randomUUID() } = options;
@@ -35,8 +35,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   });
 
   client.interceptors.error.use((error, response, request) => {
-    // Keep network failures (no response) and response validation errors (successful status).
-    if (response === undefined || response.ok) {
+    // `fetch` rejects with a TypeError when no response arrives.
+    if (response === undefined) {
+      return error instanceof TypeError ? new NetworkError(error) : error;
+    }
+    // Keep response validation errors (successful status).
+    if (response.ok) {
       return error;
     }
     const problem = zProblem.safeParse(error);

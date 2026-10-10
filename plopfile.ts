@@ -23,24 +23,27 @@ export default function plop(plop: NodePlopAPI): void {
         ],
       },
     ],
-    actions: (answers) => {
+    actions: (answers = {}) => {
       const base = 'src/{{layer}}/{{name}}';
-      const segments = (answers?.['segments'] ?? []) as string[];
+      const segments = (answers['segments'] ?? []) as string[];
+      // Page components are named `<name>-page` (`NotesPage` in `ui/notes-page.tsx`).
+      const name = String(answers['name']);
+      answers['component'] = answers['layer'] === 'pages' ? `${name}-page` : name;
       return [
         { type: 'add', path: `${base}/index.ts`, templateFile: 'plop/slice/index.ts.hbs' },
         {
           type: 'add',
-          path: `${base}/ui/{{name}}.tsx`,
+          path: `${base}/ui/{{component}}.tsx`,
           templateFile: 'plop/slice/component.tsx.hbs',
         },
         {
           type: 'add',
-          path: `${base}/ui/{{name}}.module.css`,
+          path: `${base}/ui/{{component}}.module.css`,
           templateFile: 'plop/slice/component.module.css.hbs',
         },
         {
           type: 'add',
-          path: `${base}/ui/{{name}}.test.tsx`,
+          path: `${base}/ui/{{component}}.test.tsx`,
           templateFile: 'plop/slice/component.test.tsx.hbs',
         },
         ...segments.map((segment) => ({
@@ -63,34 +66,37 @@ export default function plop(plop: NodePlopAPI): void {
         validate: validateName,
       },
     ],
-    actions: [
-      {
-        type: 'add',
-        path: 'src/shared/ui/{{name}}/index.ts',
-        templateFile: 'plop/shared-ui/index.ts.hbs',
-      },
-      {
-        type: 'add',
-        path: 'src/shared/ui/{{name}}/{{name}}.tsx',
-        templateFile: 'plop/slice/component.tsx.hbs',
-      },
-      {
-        type: 'add',
-        path: 'src/shared/ui/{{name}}/{{name}}.module.css',
-        templateFile: 'plop/slice/component.module.css.hbs',
-      },
-      {
-        type: 'add',
-        path: 'src/shared/ui/{{name}}/{{name}}.test.tsx',
-        templateFile: 'plop/slice/component.test.tsx.hbs',
-      },
-      {
-        type: 'append',
-        path: 'src/shared/ui/index.ts',
-        separator: '',
-        template: "export { {{pascalCase name}} } from './{{name}}';\n",
-      },
-      'Next: move the new export in src/shared/ui/index.ts into alphabetical order, then run `pnpm check`.',
-    ],
+    actions: (answers = {}) => {
+      answers['component'] = String(answers['name']);
+      return [
+        {
+          type: 'add',
+          path: 'src/shared/ui/{{name}}/index.ts',
+          templateFile: 'plop/shared-ui/index.ts.hbs',
+        },
+        {
+          type: 'add',
+          path: 'src/shared/ui/{{name}}/{{name}}.tsx',
+          templateFile: 'plop/slice/component.tsx.hbs',
+        },
+        {
+          type: 'add',
+          path: 'src/shared/ui/{{name}}/{{name}}.module.css',
+          templateFile: 'plop/slice/component.module.css.hbs',
+        },
+        {
+          type: 'add',
+          path: 'src/shared/ui/{{name}}/{{name}}.test.tsx',
+          templateFile: 'plop/slice/component.test.tsx.hbs',
+        },
+        {
+          type: 'append',
+          path: 'src/shared/ui/index.ts',
+          separator: '',
+          template: "export { {{pascalCase name}} } from './{{name}}';\n",
+        },
+        'Next: move the new export in src/shared/ui/index.ts into alphabetical order, then run `pnpm check`.',
+      ];
+    },
   });
 }

@@ -7,7 +7,6 @@ import type { Logger } from '@/shared/lib/logger';
 
 /** Everything the component tree needs from the outside world. */
 export interface AppDependencies {
-  readonly config: AppConfig;
   readonly logger: Logger;
   readonly queryClient: QueryClient;
   readonly noteRepository: NoteRepository;
@@ -34,7 +33,6 @@ export function createQueryClient(logger: Logger): QueryClient {
 export function createDependencies(config: AppConfig, logger: Logger): AppDependencies {
   const apiClient = createApiClient({ baseUrl: config.apiBaseUrl });
   return {
-    config,
     logger,
     queryClient: createQueryClient(logger),
     noteRepository: createHttpNoteRepository(apiClient),

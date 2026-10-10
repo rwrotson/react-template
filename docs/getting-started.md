@@ -42,4 +42,4 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 1. Replace `react-app`, `React App`, and `rwrotson/react-template` in `package.json`, `index.html`, `docs/.vitepress/config.ts`, and `README.md`.
 2. Replace `openapi/openapi.json` with your backend's schema and run `pnpm api:generate`.
-3. Delete the notes example (`entities/note`, `features/create-note`, `features/delete-note`, `widgets/notes-list`, `pages/notes`, `shared/mocks`), or keep it as a reference until the first real slice exists.
+3. Delete the notes example (`entities/note`, `features/create-note`, `features/delete-note`, `widgets/notes-list`, `pages/notes`), or keep it as a reference until the first real slice exists. Replace the handlers and `notes-db.ts` in `shared/mocks` with ones for your API; the dev server, tests, and E2E use them.

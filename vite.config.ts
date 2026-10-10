@@ -6,6 +6,7 @@ import { msw } from 'msw/vite';
 import { defineConfig, loadEnv } from 'vite';
 
 import { runtimeConfigPlugin } from './scripts/runtime-config.ts';
+import { readSecurityHeaders } from './scripts/security-headers.ts';
 
 export default defineConfig(({ mode }) => {
   // Backend used by the dev server when mocks are disabled (`APP_ENABLE_MOCKS=false`).
@@ -31,7 +32,8 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
       proxy: { '/api': { target: apiProxyTarget, changeOrigin: true } },
     },
-    preview: { port: 4173, strictPort: true },
+    // The production CSP and headers from the nginx snippet, so E2E sees CSP violations.
+    preview: { port: 4173, strictPort: true, headers: readSecurityHeaders() },
     build: {
       target: 'es2024',
       // Maps are generated for error tracking uploads but not referenced from the bundle.

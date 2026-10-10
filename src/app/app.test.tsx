@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createFakeNoteRepository } from '@/entities/note/testing';
-import { readAppConfig } from '@/shared/config';
 import { createNoopLogger, type Logger } from '@/shared/lib/logger';
 import { createTestQueryClient } from '@/shared/testing';
 
@@ -13,7 +12,6 @@ import type { AppDependencies } from './composition/dependencies';
 
 function renderApp(path: string, overrides: Partial<AppDependencies> = {}): AppDependencies {
   const dependencies: AppDependencies = {
-    config: readAppConfig({}),
     logger: createNoopLogger(),
     queryClient: createTestQueryClient(),
     noteRepository: createFakeNoteRepository([{ id: '1', content: 'Buy milk' }]),

@@ -75,7 +75,7 @@ Do not copy server data into Zustand. Invalidate query keys after a mutation (`n
 
 `openapi/openapi.json` is the contract. `pnpm api:generate` runs `@hey-api/openapi-ts` into `src/shared/api/generated/`, producing types, an SDK, and Zod schemas. The SDK validates responses at runtime. The generated code is committed, and CI fails when it is out of date (`pnpm api:check`).
 
-`createApiClient()` in `shared/api` adds an `X-Request-ID` header to every request. It throws error responses as `ApiError`, which carries RFC 9457 problem details. Network failures and response validation errors are rethrown unchanged.
+`createApiClient()` in `shared/api` adds an `X-Request-ID` header to every request. It throws error responses as `ApiError`, which carries RFC 9457 problem details, and failed `fetch` calls as `NetworkError`. Response validation errors are rethrown unchanged. `getErrorMessage()` turns any of them into text for the user; never render `error.message` directly.
 
 The contract matches the `/api/v1/notes` routes and problem details of [fastapi-template](https://github.com/rwrotson/fastapi-template). It also includes list and delete operations, which that backend does not implement yet. MSW handlers in `shared/mocks` implement the whole contract.
 

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { NoteCard, noteQueries, useNoteRepository } from '@/entities/note';
 import { DeleteNoteButton } from '@/features/delete-note';
+import { getErrorMessage } from '@/shared/api';
 import { ErrorState, Spinner } from '@/shared/ui';
 
 import styles from './notes-list.module.css';
@@ -19,7 +20,7 @@ export function NotesList(): ReactNode {
     return (
       <ErrorState
         title="Could not load notes"
-        message={notes.error.message}
+        message={getErrorMessage(notes.error)}
         onRetry={() => void notes.refetch()}
       />
     );

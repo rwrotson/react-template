@@ -24,7 +24,7 @@ Test components by role and accessible name (`getByRole('button', { name: 'Add n
 
 ## End-to-end tests
 
-Playwright runs `e2e/*.spec.ts` in Chromium against the production bundle served by `vite preview`, with the API mocked by MSW. Every test fails on browser console errors and uncaught exceptions, which include CSP violations. `@axe-core/playwright` checks pages for WCAG 2.2 AA violations.
+Playwright runs `e2e/*.spec.ts` in Chromium against the production bundle served by `vite preview`, with the API mocked by MSW. Preview sends the production security headers, read from the nginx snippet by `scripts/security-headers.ts`. Every test fails on browser console errors and uncaught exceptions, which include CSP violations. `@axe-core/playwright` checks pages for WCAG 2.2 AA violations.
 
 ```bash
 pnpm exec playwright install chromium   # once

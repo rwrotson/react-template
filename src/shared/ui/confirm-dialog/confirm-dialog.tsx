@@ -12,7 +12,7 @@ export interface ConfirmDialogProps {
   readonly description: ReactNode;
   readonly confirmLabel: string;
   readonly cancelLabel?: string;
-  /** Runs on confirmation; the dialog closes when the returned promise settles. */
+  /** Runs on confirmation; the dialog closes when the promise settles. The caller reports failures. */
   readonly onConfirm: () => Promise<unknown>;
 }
 
@@ -33,6 +33,8 @@ export function ConfirmDialog({
     setPending(true);
     try {
       await onConfirm();
+    } catch {
+      // A rejection is the caller's to report; the dialog only closes.
     } finally {
       setPending(false);
       setOpen(false);

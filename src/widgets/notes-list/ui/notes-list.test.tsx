@@ -49,7 +49,9 @@ describe('NotesList', () => {
     vi.spyOn(repository, 'list').mockRejectedValueOnce(new Error('offline'));
     renderList(repository);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load notesoffline');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not load notesSomething unexpected happened',
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
     await waitFor(() => {

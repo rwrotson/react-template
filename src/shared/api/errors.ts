@@ -19,3 +19,24 @@ export class ApiError extends Error {
 export function isApiError(error: unknown, status?: number): error is ApiError {
   return error instanceof ApiError && (status === undefined || error.status === status);
 }
+
+/** Request that got no response: offline, DNS, CORS, or an aborted connection. */
+export class NetworkError extends Error {
+  override readonly name = 'NetworkError';
+
+  constructor(cause: unknown) {
+    super('Network request failed', { cause });
+  }
+}
+
+/** Describes a failure in words that can be shown to the user. */
+export function getErrorMessage(error: unknown): string {
+  if (error instanceof ApiError) {
+    const detail = error.problem?.detail;
+    return typeof detail === 'string' && detail !== '' ? detail : error.message;
+  }
+  if (error instanceof NetworkError) {
+    return 'Could not reach the server. Check your connection and try again.';
+  }
+  return 'Something unexpected happened. Try again later.';
+}

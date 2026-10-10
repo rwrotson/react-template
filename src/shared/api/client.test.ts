@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createApiClient, REQUEST_ID_HEADER } from './client';
-import { ApiError, isApiError } from './errors';
+import { ApiError, getErrorMessage, isApiError, NetworkError } from './errors';
 import { listNotes, readNote } from './generated';
 
 const NOTE_ID = '3f6c1f0e-7f0a-4f5e-9a51-2a3b4c5d6e7f';
@@ -83,11 +83,44 @@ describe('createApiClient', () => {
     expect(error).toMatchObject({ name: 'ZodError' });
   });
 
-  it('keeps network errors', async () => {
-    const fetchMock = vi.fn<typeof fetch>().mockRejectedValue(new TypeError('Failed to fetch'));
+  it('throws failed fetch calls as NetworkError', async () => {
+    const cause = new TypeError('Failed to fetch');
+    const fetchMock = vi.fn<typeof fetch>().mockRejectedValue(cause);
     const client = createApiClient({ baseUrl: 'https://api.example.com', fetch: fetchMock });
 
-    await expect(listNotes({ client })).rejects.toThrow('Failed to fetch');
+    const error: unknown = await listNotes({ client }).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(NetworkError);
+    expect(error).toMatchObject({ cause });
+  });
+
+  it('keeps other errors without a response', async () => {
+    const cause = new Error('aborted');
+    const fetchMock = vi.fn<typeof fetch>().mockRejectedValue(cause);
+    const client = createApiClient({ baseUrl: 'https://api.example.com', fetch: fetchMock });
+
+    await expect(listNotes({ client })).rejects.toBe(cause);
+  });
+});
+
+describe('getErrorMessage', () => {
+  it('prefers the problem detail of an ApiError', () => {
+    const problem = { title: 'Conflict', status: 409, detail: 'Note already exists' };
+
+    expect(getErrorMessage(new ApiError(409, problem, undefined))).toBe('Note already exists');
+    expect(
+      getErrorMessage(new ApiError(409, { ...problem, detail: { field: 'x' } }, undefined)),
+    ).toBe('Conflict');
+    expect(getErrorMessage(new ApiError(502, undefined, undefined))).toBe(
+      'Request failed with status 502',
+    );
+  });
+
+  it('explains network failures and hides other errors', () => {
+    expect(getErrorMessage(new NetworkError(new TypeError('x')))).toMatch(/reach the server/);
+    expect(getErrorMessage(new Error('Cannot read properties of undefined'))).toBe(
+      'Something unexpected happened. Try again later.',
+    );
   });
 });
 

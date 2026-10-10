@@ -47,6 +47,17 @@ describe('ConfirmDialog', () => {
     });
   });
 
+  it('closes when the action fails', async () => {
+    renderDialog(() => Promise.reject(new Error('offline')));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Delete note' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Delete' }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    });
+  });
+
   it('closes without confirming on cancel', async () => {
     const onConfirm = vi.fn().mockResolvedValue(undefined);
     renderDialog(onConfirm);

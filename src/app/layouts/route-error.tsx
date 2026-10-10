@@ -1,6 +1,7 @@
 import { type ErrorComponentProps, useRouter } from '@tanstack/react-router';
 import { type ReactNode, useEffect } from 'react';
 
+import { getErrorMessage } from '@/shared/api';
 import { useLogger } from '@/shared/lib/logger';
 import { ErrorState } from '@/shared/ui';
 
@@ -16,7 +17,7 @@ export function RouteError({ error, reset }: ErrorComponentProps): ReactNode {
   return (
     <ErrorState
       title="Something went wrong"
-      message={error instanceof Error ? error.message : undefined}
+      message={getErrorMessage(error)}
       onRetry={() => {
         reset();
         void router.invalidate();
