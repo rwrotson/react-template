@@ -16,7 +16,7 @@
     "preview": "vite preview",
     "fmt": "prettier --write .",
     "fmt:check": "prettier --check .",
-    "lint": "eslint --max-warnings 0 .",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint --max-warnings 0 .",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:arch": "steiger ./src",
     "lint:dead": "knip",
