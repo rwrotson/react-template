@@ -10,7 +10,7 @@ Production-ready template for React single-page applications. It uses Feature-Sl
 | Routing and data  | TanStack Router (code-based, typed), TanStack Query, TanStack Form + Zod, Zustand                                             |
 | API               | OpenAPI → `@hey-api/openapi-ts` (types, SDK, Zod response validation), MSW mocks                                              |
 | UI                | CSS Modules with design tokens, Base UI headless primitives, light and dark themes                                            |
-| Quality           | ESLint (typescript-eslint strict, React, jsx-a11y, import-x, FSD boundaries), Steiger, Stylelint, Prettier                    |
+| Quality           | ESLint (typescript-eslint strict, React, jsx-a11y, import-x, FSD boundaries), Steiger, Stylelint, knip, Prettier              |
 | Tests             | Vitest + Testing Library + MSW (90% coverage), Playwright + axe                                                               |
 | Delivery          | Multi-stage Docker image on unprivileged nginx with runtime config and a strict CSP; GitHub Actions; GHCR; VitePress on Pages |
 | Workflow          | lefthook, commitlint, commit-and-tag-version, Dependabot, AGENTS.md and Claude Code settings, hooks, and skills               |

@@ -15,13 +15,14 @@ Tool versions come from `mise.toml` (`mise install`). Every task is a pnpm scrip
 ```bash
 pnpm install --frozen-lockfile   # install; also installs Git hooks
 pnpm dev                         # dev server, API mocked by MSW
-pnpm check                       # fmt:check, typecheck, lint, lint:css, lint:arch, api:check, test (coverage)
+pnpm check                       # fmt:check, typecheck, lint, lint:css, lint:arch, lint:dead, api:check, test (coverage)
 
 pnpm fmt / pnpm fmt:check        # Prettier
 pnpm typecheck                   # CSS module types + tsc -b (app, tests, node configs)
 pnpm lint                        # ESLint: types, React, a11y, imports, FSD boundaries
 pnpm lint:css                    # Stylelint: tokens only, camelCase classes
 pnpm lint:arch                   # Steiger: FSD structure
+pnpm lint:dead                   # knip: unused files, exports, and dependencies
 pnpm test                        # Vitest with 90% coverage thresholds
 pnpm test:fast                   # Vitest without coverage
 pnpm test:e2e                    # Playwright against the production build (needs `pnpm exec playwright install chromium`)
@@ -57,7 +58,7 @@ pnpm deps:audit                  # audit production dependencies
 
 `.github/workflows/ci.yml` runs on pushes and pull requests to `main` and `dev`, and other workflows can call it (`workflow_call`). Permissions are `contents: read`, and actions are pinned to commit SHAs. `.github/actions/setup` installs tools with mise, restores the pnpm store, and installs dependencies. The jobs run in parallel:
 
-- **`quality`**: `fmt:check`, `typecheck`, `lint`, `lint:css`, `lint:arch`, `api:check`.
+- **`quality`**: `fmt:check`, `typecheck`, `lint`, `lint:css`, `lint:arch`, `lint:dead`, `api:check`.
 - **`test`**: `pnpm test` with 90% coverage; uploads the coverage report.
 - **`e2e`**: Playwright in Chromium; uploads the report on failure.
 - **`generators`**: runs every `pnpm gen` generator, then format, type, lint, architecture, and unit checks on the result.

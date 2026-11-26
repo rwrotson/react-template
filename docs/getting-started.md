@@ -17,23 +17,23 @@ To use a real backend, set `APP_ENABLE_MOCKS=false` in `.env`. The dev server pr
 
 ## Commands
 
-| Command                                            | Purpose                                                                                          |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `pnpm dev`                                         | Dev server with HMR                                                                              |
-| `pnpm build`                                       | Type check and production bundle in `dist/`                                                      |
-| `pnpm preview`                                     | Serve `dist/` locally                                                                            |
-| `pnpm check`                                       | Format check, type check, ESLint, Stylelint, Steiger, API client check, unit tests with coverage |
-| `pnpm fmt` / `pnpm fmt:check`                      | Prettier                                                                                         |
-| `pnpm lint` / `pnpm lint:css` / `pnpm lint:arch`   | ESLint / Stylelint / Steiger                                                                     |
-| `pnpm typecheck`                                   | CSS module types and `tsc -b`                                                                    |
-| `pnpm test` / `pnpm test:fast` / `pnpm test:watch` | Vitest with coverage / without coverage / watch                                                  |
-| `pnpm test:e2e`                                    | Playwright against the production build                                                          |
-| `pnpm api:generate` / `pnpm api:check`             | Regenerate the API client / fail when it is stale                                                |
-| `pnpm gen`                                         | Scaffold a slice or a shared UI component                                                        |
-| `pnpm docs` / `pnpm docs:build`                    | Documentation site                                                                               |
-| `pnpm deps:audit`                                  | Audit production dependencies                                                                    |
-| `pnpm release`                                     | Bump the version, update `CHANGELOG.md`, and tag                                                 |
-| `pnpm template:check`                              | List template names left in a new project                                                        |
+| Command                                                             | Purpose                                                                                                |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                                                          | Dev server with HMR                                                                                    |
+| `pnpm build`                                                        | Type check and production bundle in `dist/`                                                            |
+| `pnpm preview`                                                      | Serve `dist/` locally                                                                                  |
+| `pnpm check`                                                        | Format check, type check, ESLint, Stylelint, Steiger, knip, API client check, unit tests with coverage |
+| `pnpm fmt` / `pnpm fmt:check`                                       | Prettier                                                                                               |
+| `pnpm lint` / `pnpm lint:css` / `pnpm lint:arch` / `pnpm lint:dead` | ESLint / Stylelint / Steiger / knip                                                                    |
+| `pnpm typecheck`                                                    | CSS module types and `tsc -b`                                                                          |
+| `pnpm test` / `pnpm test:fast` / `pnpm test:watch`                  | Vitest with coverage / without coverage / watch                                                        |
+| `pnpm test:e2e`                                                     | Playwright against the production build                                                                |
+| `pnpm api:generate` / `pnpm api:check`                              | Regenerate the API client / fail when it is stale                                                      |
+| `pnpm gen`                                                          | Scaffold a slice or a shared UI component                                                              |
+| `pnpm docs` / `pnpm docs:build`                                     | Documentation site                                                                                     |
+| `pnpm deps:audit`                                                   | Audit production dependencies                                                                          |
+| `pnpm release`                                                      | Bump the version, update `CHANGELOG.md`, and tag                                                       |
+| `pnpm template:check`                                               | List template names left in a new project                                                              |
 
 ## Commits and releases
 

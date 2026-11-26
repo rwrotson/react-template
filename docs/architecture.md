@@ -29,6 +29,7 @@ Slices use the standard segments: `ui` (components and styles), `model` (types, 
 | `react-refresh`                            | `pnpm lint`      | `.tsx` modules export only components, so Fast Refresh keeps state                                                                                                          |
 | Steiger (`@feature-sliced/steiger-plugin`) | `pnpm lint:arch` | FSD conventions: public APIs, segment names, layer structure                                                                                                                |
 | Stylelint                                  | `pnpm lint:css`  | Design tokens for colors, spacing, radii, type, and z-index; camelCase class names                                                                                          |
+| knip                                       | `pnpm lint:dead` | No unused files, exports, or dependencies (`knip.json`)                                                                                                                     |
 
 Package restrictions:
 
