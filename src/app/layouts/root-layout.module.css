@@ -19,7 +19,7 @@
 
 .link {
   color: var(--color-text-muted);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   text-decoration: none;
 }
 

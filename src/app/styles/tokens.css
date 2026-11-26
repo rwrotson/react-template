@@ -1,5 +1,5 @@
 /*
- * Design tokens. Components use only these variables for colors, spacing, radii, and type.
+ * Design tokens. Components use only these variables for colors, spacing, radii, type, weights, and opacity levels.
  * Colors pick their light or dark value from `color-scheme`; `data-theme` overrides the system setting.
  */
 :root {
@@ -36,6 +36,7 @@
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.75rem;
+  --weight-strong: 600;
   --line-height: 1.5;
 
   --shadow-popup: 0 10px 30px rgb(0 0 0 / 20%);
@@ -43,6 +44,7 @@
   --z-toast: 200;
   --content-width: 48rem;
   --duration-fast: 120ms;
+  --opacity-dim: 0.6;
 }
 
 :root[data-theme='light'] {

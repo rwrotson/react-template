@@ -7,7 +7,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-strong);
   cursor: pointer;
   transition: background-color var(--duration-fast) ease;
 }
@@ -42,5 +42,5 @@
 
 .button[data-disabled] {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--opacity-dim);
 }
