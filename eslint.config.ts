@@ -9,6 +9,7 @@ import importX from 'eslint-plugin-import-x';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactDom from 'eslint-plugin-react-dom';
 import reactHooks from 'eslint-plugin-react-hooks';
+import { reactRefresh } from 'eslint-plugin-react-refresh';
 import reactX from 'eslint-plugin-react-x';
 import testingLibrary from 'eslint-plugin-testing-library';
 import globals from 'globals';
@@ -155,6 +156,9 @@ export default defineConfig(
     ],
     languageOptions: { globals: globals.browser },
   },
+
+  // Fast Refresh: a module that exports anything but components reloads the page instead.
+  { files: ['src/**/*.tsx'], extends: [reactRefresh.configs.vite()] },
 
   // Architecture: Feature-Sliced Design layers, public APIs, and package placement.
   {
