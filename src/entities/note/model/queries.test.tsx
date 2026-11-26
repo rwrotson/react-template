@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createQueryWrapper } from '@/shared/testing';
 
 import { createFakeNoteRepository } from '../testing';
+
 import { noteKeys, noteQueries } from './queries';
 import { NoteRepositoryProvider, useNoteRepository } from './repository-context';
 

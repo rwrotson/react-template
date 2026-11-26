@@ -1,5 +1,7 @@
-import { type ErrorComponentProps, useRouter } from '@tanstack/react-router';
-import { type ReactNode, useEffect } from 'react';
+import { useRouter } from '@tanstack/react-router';
+import type { ErrorComponentProps } from '@tanstack/react-router';
+import { useEffect } from 'react';
+import type { ReactNode } from 'react';
 
 import { getErrorMessage } from '@/shared/api';
 import { useLogger } from '@/shared/lib/logger';

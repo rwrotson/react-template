@@ -5,11 +5,13 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { createFakeNoteRepository } from '@/entities/note/testing';
 import { APP_NAME } from '@/shared/config';
-import { createNoopLogger, type Logger } from '@/shared/lib/logger';
+import { createNoopLogger } from '@/shared/lib/logger';
+import type { Logger } from '@/shared/lib/logger';
 import { createTestQueryClient } from '@/shared/testing';
 
 import { App } from './app';
-import { type AppDependencies, createQueryClient } from './composition/dependencies';
+import { createQueryClient } from './composition/dependencies';
+import type { AppDependencies } from './composition/dependencies';
 
 function renderApp(path: string, overrides: Partial<AppDependencies> = {}): AppDependencies {
   const dependencies: AppDependencies = {

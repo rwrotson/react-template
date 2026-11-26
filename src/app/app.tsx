@@ -1,5 +1,7 @@
-import { RouterProvider, type RouterHistory } from '@tanstack/react-router';
-import { type ReactNode, useState } from 'react';
+import { RouterProvider } from '@tanstack/react-router';
+import type { RouterHistory } from '@tanstack/react-router';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
 
 import { AppProviders } from './composition/app-providers';
 import type { AppDependencies } from './composition/dependencies';

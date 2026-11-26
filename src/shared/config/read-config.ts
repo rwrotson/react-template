@@ -1,6 +1,7 @@
 import * as z from 'zod';
 
-import { type AppConfig, appConfigSchema } from './schema';
+import { appConfigSchema } from './schema';
+import type { AppConfig } from './schema';
 
 /** Raised when the runtime configuration does not match the schema. */
 export class InvalidConfigError extends Error {

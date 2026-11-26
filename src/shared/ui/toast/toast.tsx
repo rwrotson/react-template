@@ -1,5 +1,6 @@
 import { Toast } from '@base-ui/react/toast';
-import { type ReactNode, useMemo } from 'react';
+import { useMemo } from 'react';
+import type { ReactNode } from 'react';
 
 import styles from './toast.module.css';
 

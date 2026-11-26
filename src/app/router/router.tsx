@@ -3,8 +3,8 @@ import {
   createRoute,
   createRouter,
   lazyRouteComponent,
-  type RouterHistory,
 } from '@tanstack/react-router';
+import type { RouterHistory } from '@tanstack/react-router';
 
 import { noteQueries } from '@/entities/note';
 import { HomePage } from '@/pages/home';

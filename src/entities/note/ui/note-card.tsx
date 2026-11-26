@@ -1,7 +1,9 @@
-import { type ReactNode, useId } from 'react';
+import { useId } from 'react';
+import type { ReactNode } from 'react';
+
+import type { Note } from '../model/note';
 
 import styles from './note-card.module.css';
-import type { Note } from '../model/note';
 
 export interface NoteCardProps {
   readonly note: Note;

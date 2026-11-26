@@ -1,5 +1,6 @@
 import { ApiError, NetworkError } from './errors';
-import { type Client, createClient, createConfig } from './generated/client';
+import { createClient, createConfig } from './generated/client';
+import type { Client } from './generated/client';
 import { zProblem } from './generated/zod.gen';
 
 export type ApiClient = Client;

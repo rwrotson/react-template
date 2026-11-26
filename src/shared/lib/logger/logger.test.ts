@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { createLogger, createNoopLogger, type LogSink } from './logger';
+import { createLogger, createNoopLogger } from './logger';
+import type { LogSink } from './logger';
 
 type SinkMock = ReturnType<typeof vi.fn<(...data: unknown[]) => void>>;
 

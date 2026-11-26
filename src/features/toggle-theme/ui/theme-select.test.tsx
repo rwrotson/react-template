@@ -2,9 +2,10 @@ import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { ThemeSelect } from './theme-select';
 import { applyStoredTheme, applyTheme, useApplyTheme } from '../model/apply-theme';
 import { useThemeStore } from '../model/theme-store';
+
+import { ThemeSelect } from './theme-select';
 
 afterEach(() => {
   act(() => {

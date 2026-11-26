@@ -5,8 +5,9 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { renderRuntimeConfig } from './runtime-config';
 import { appConfigSchema } from '../src/shared/config/schema';
+
+import { renderRuntimeConfig } from './runtime-config';
 
 const SCRIPT = 'docker/entrypoint.d/16-runtime-config.envsh';
 

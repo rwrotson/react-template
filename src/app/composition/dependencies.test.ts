@@ -3,7 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { ApiError, NetworkError } from '@/shared/api';
 import { readAppConfig } from '@/shared/config';
-import { createNoopLogger, type Logger } from '@/shared/lib/logger';
+import { createNoopLogger } from '@/shared/lib/logger';
+import type { Logger } from '@/shared/lib/logger';
 import { server } from '@/shared/testing';
 
 import { createDependencies, createQueryClient } from './dependencies';

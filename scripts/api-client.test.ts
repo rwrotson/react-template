@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { diffDirectories, GENERATED_DIR, generateApiClient } from './api-client';
+import { diffDirectories, generateApiClient, GENERATED_DIR } from './api-client';
 
 const directories: string[] = [];
 

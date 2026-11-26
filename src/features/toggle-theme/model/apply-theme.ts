@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
-import { type Theme, useThemeStore } from './theme-store';
+import { useThemeStore } from './theme-store';
+import type { Theme } from './theme-store';
 
 /** Sets `data-theme` on `root`; `system` removes it so the media query decides. */
 export function applyTheme(theme: Theme, root: HTMLElement = document.documentElement): void {

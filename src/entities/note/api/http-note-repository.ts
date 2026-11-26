@@ -1,13 +1,8 @@
-import {
-  type ApiClient,
-  createNote,
-  deleteNote,
-  isApiError,
-  listNotes,
-  readNote,
-} from '@/shared/api';
+import { createNote, deleteNote, isApiError, listNotes, readNote } from '@/shared/api';
+import type { ApiClient } from '@/shared/api';
 
-import { type Note, NoteNotFoundError } from '../model/note';
+import { NoteNotFoundError } from '../model/note';
+import type { Note } from '../model/note';
 import type { NoteRepository } from '../model/repository';
 
 async function mapNotFound<T>(id: string, request: Promise<T>): Promise<T> {

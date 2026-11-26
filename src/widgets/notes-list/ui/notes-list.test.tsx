@@ -2,7 +2,8 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { type NoteRepository, NoteRepositoryProvider } from '@/entities/note';
+import { NoteRepositoryProvider } from '@/entities/note';
+import type { NoteRepository } from '@/entities/note';
 import { createFakeNoteRepository } from '@/entities/note/testing';
 import { createQueryWrapper } from '@/shared/testing';
 import { ToastProvider } from '@/shared/ui';

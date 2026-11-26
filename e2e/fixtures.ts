@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
 
 /** Playwright `test` that fails on browser console errors and uncaught exceptions (CSP violations included). */
 export const test = base.extend<{

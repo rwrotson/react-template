@@ -2,7 +2,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
-import { ToastProvider, type ToastOptions, useToast } from './toast';
+import { ToastProvider, useToast } from './toast';
+import type { ToastOptions } from './toast';
 
 function ShowButton(options: ToastOptions) {
   const toast = useToast();

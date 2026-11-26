@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { THEMES, useThemeStore } from '../model/theme-store';
+import type { Theme } from '../model/theme-store';
+
 import styles from './theme-select.module.css';
-import { THEMES, type Theme, useThemeStore } from '../model/theme-store';
 
 const labels: Record<Theme, string> = { system: 'System', light: 'Light', dark: 'Dark' };
 

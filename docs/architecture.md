@@ -21,13 +21,13 @@ Slices use the standard segments: `ui` (components and styles), `model` (types, 
 
 ## Enforcement
 
-| Check                                      | Command          | What it enforces                                                                                                           |
-| ------------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `eslint-plugin-boundaries`                 | `pnpm lint`      | Layer direction, no cross-slice imports, imports only through `index.ts`, test helpers only from tests, packages per layer |
-| `no-restricted-imports`                    | `pnpm lint`      | No deep imports such as `@/entities/note/model/note`                                                                       |
-| `import-x`                                 | `pnpm lint`      | No cycles, no undeclared or transitive packages, import order                                                              |
-| Steiger (`@feature-sliced/steiger-plugin`) | `pnpm lint:arch` | FSD conventions: public APIs, segment names, layer structure                                                               |
-| Stylelint                                  | `pnpm lint:css`  | Design tokens for colors, spacing, radii, type, and z-index; camelCase class names                                         |
+| Check                                      | Command          | What it enforces                                                                                                                                                            |
+| ------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `eslint-plugin-boundaries`                 | `pnpm lint`      | Layer direction, no cross-slice imports, imports only through `index.ts`, test helpers only from tests, packages per layer                                                  |
+| `no-restricted-imports`                    | `pnpm lint`      | No deep imports such as `@/entities/note/model/note`                                                                                                                        |
+| `import-x`                                 | `pnpm lint`      | No cycles, no undeclared or transitive packages, top-level `import type`, named exports only, import order (packages, `@/`, parent, sibling, CSS module last; names sorted) |
+| Steiger (`@feature-sliced/steiger-plugin`) | `pnpm lint:arch` | FSD conventions: public APIs, segment names, layer structure                                                                                                                |
+| Stylelint                                  | `pnpm lint:css`  | Design tokens for colors, spacing, radii, type, and z-index; camelCase class names                                                                                          |
 
 Package restrictions:
 

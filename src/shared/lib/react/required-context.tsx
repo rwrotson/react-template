@@ -1,4 +1,5 @@
-import { createContext, type ReactNode, use } from 'react';
+import { createContext, use } from 'react';
+import type { ReactNode } from 'react';
 
 /**
  * Creates a context whose hook throws when no provider is mounted, so missing wiring fails loudly

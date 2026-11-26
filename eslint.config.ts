@@ -58,8 +58,10 @@ export default defineConfig(
       // Every suppression must explain itself: `// eslint-disable-next-line rule -- reason`.
       '@eslint-community/eslint-comments/require-description': 'error',
       '@eslint-community/eslint-comments/no-unlimited-disable': 'error',
-      '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
-      '@typescript-eslint/no-import-type-side-effects': 'error',
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        { fixStyle: 'separate-type-imports' },
+      ],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: false }],
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
       complexity: ['error', 8],
@@ -91,6 +93,11 @@ export default defineConfig(
       'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
     },
     rules: {
+      // Type-only imports are whole `import type` statements, which `verbatimModuleSyntax` erases.
+      'import-x/consistent-type-specifier-style': ['error', 'prefer-top-level'],
+      'import-x/first': 'error',
+      'import-x/newline-after-import': 'error',
+      'import-x/no-default-export': 'error',
       'import-x/no-cycle': 'error',
       'import-x/no-duplicates': 'error',
       'import-x/no-self-import': 'error',
@@ -117,10 +124,21 @@ export default defineConfig(
       'import-x/order': [
         'error',
         {
-          groups: ['builtin', 'external', 'internal', ['parent', 'sibling', 'index']],
-          pathGroups: [{ pattern: '@/**', group: 'internal' }],
+          groups: ['builtin', 'external', 'internal', 'parent', ['sibling', 'index']],
+          pathGroups: [
+            { pattern: '@/**', group: 'internal' },
+            // CSS modules close the import list, after the code they style.
+            {
+              pattern: '{.,..}/**/*.module.css',
+              patternOptions: { dot: true },
+              group: 'index',
+              position: 'after',
+            },
+          ],
           'newlines-between': 'always',
           alphabetize: { order: 'asc', caseInsensitive: true },
+          // Names inside `{ … }` of imports and re-exports, alphabetically regardless of `type`.
+          named: { enabled: true, types: 'mixed' },
         },
       ],
     },
@@ -273,6 +291,18 @@ export default defineConfig(
   {
     files: ['src/shared/lib/logger/*.test.ts'],
     rules: { 'testing-library/no-debugging-utils': 'off' },
+  },
+
+  // Tools load these files through their default export.
+  {
+    files: [
+      '*.config.{ts,mjs}',
+      'plopfile.ts',
+      'docs/.vitepress/**',
+      'types/**/*.d.ts',
+      'src/app/layouts/devtools.tsx',
+    ],
+    rules: { 'import-x/no-default-export': 'off' },
   },
 
   // The logger is the only place that writes to the console.

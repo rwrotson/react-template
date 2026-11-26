@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { type Note, NoteNotFoundError } from './model/note';
+import { NoteNotFoundError } from './model/note';
+import type { Note } from './model/note';
 import type { NoteRepository } from './model/repository';
 
 /** In-memory `NoteRepository` for tests; starts with `seed`. */

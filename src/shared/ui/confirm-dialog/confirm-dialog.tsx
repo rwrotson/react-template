@@ -1,7 +1,9 @@
 import { AlertDialog } from '@base-ui/react/alert-dialog';
-import { type ReactNode, useId, useState } from 'react';
+import { useId, useState } from 'react';
+import type { ReactNode } from 'react';
 
 import { Button } from '../button';
+
 import styles from './confirm-dialog.module.css';
 
 export interface ConfirmDialogProps {

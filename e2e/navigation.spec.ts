@@ -1,5 +1,6 @@
-import { expect, test } from './fixtures';
 import { APP_NAME } from '../src/shared/config/app-name.ts';
+
+import { expect, test } from './fixtures';
 
 test('navigates from home to notes', async ({ page }) => {
   await page.goto('/');

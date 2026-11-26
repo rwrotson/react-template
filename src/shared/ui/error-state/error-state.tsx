@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Button } from '../button';
+
 import styles from './error-state.module.css';
 
 export interface ErrorStateProps {

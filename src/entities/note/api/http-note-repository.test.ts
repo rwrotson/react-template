@@ -6,6 +6,7 @@ import { createHandlers, createNotesDb } from '@/shared/mocks';
 import { server } from '@/shared/testing';
 
 import { describeNoteRepositoryContract } from '../testing';
+
 import { createHttpNoteRepository } from './http-note-repository';
 
 // Same origin as the test page; happy-dom enforces CORS on mocked cross-origin responses.

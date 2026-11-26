@@ -2,7 +2,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { NOTE_MAX_LENGTH, type NoteRepository, NoteRepositoryProvider } from '@/entities/note';
+import { NOTE_MAX_LENGTH, NoteRepositoryProvider } from '@/entities/note';
+import type { NoteRepository } from '@/entities/note';
 import { createFakeNoteRepository } from '@/entities/note/testing';
 import { ApiError, NetworkError } from '@/shared/api';
 import { createQueryWrapper } from '@/shared/testing';

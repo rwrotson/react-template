@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 import { getErrorMessage } from '@/shared/api';
 import { Button } from '@/shared/ui';
 
-import styles from './{{name}}-button.module.css';
 import { use{{pascalCase name}} } from '../model/use-{{name}}';
+
+import styles from './{{name}}-button.module.css';
 
 /** Button that runs the "{{words name}}" action and reports a failure. */
 export function {{pascalCase name}}Button(): ReactNode {

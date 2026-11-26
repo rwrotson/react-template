@@ -1,6 +1,7 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 
-import { createHttpNoteRepository, type NoteRepository } from '@/entities/note';
+import { createHttpNoteRepository } from '@/entities/note';
+import type { NoteRepository } from '@/entities/note';
 import { createApiClient, isTransientError } from '@/shared/api';
 import type { AppConfig } from '@/shared/config';
 import type { Logger } from '@/shared/lib/logger';

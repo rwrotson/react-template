@@ -1,4 +1,5 @@
-import { defineConfig, type UserConfig } from '@hey-api/openapi-ts';
+import { defineConfig } from '@hey-api/openapi-ts';
+import type { UserConfig } from '@hey-api/openapi-ts';
 
 /** Generator settings, also used by `pnpm api:check` with a temporary output directory. */
 export const apiClientConfig = {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { renderConfigPage } from './config-page';
 import { appConfigSchema } from '../src/shared/config/schema';
+
+import { renderConfigPage } from './config-page';
 
 describe('renderConfigPage', () => {
   it('documents every setting with its values and default', () => {

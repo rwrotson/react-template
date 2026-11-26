@@ -1,5 +1,6 @@
 import { HeadContent, Link, Outlet } from '@tanstack/react-router';
-import { lazy, type ReactNode, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
+import type { ReactNode } from 'react';
 
 import { ThemeSelect, useApplyTheme } from '@/features/toggle-theme';
 

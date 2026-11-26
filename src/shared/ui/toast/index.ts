@@ -1,1 +1,1 @@
-export { type Toaster, ToastProvider, type ToastOptions, useToast } from './toast';
+export { type Toaster, type ToastOptions, ToastProvider, useToast } from './toast';

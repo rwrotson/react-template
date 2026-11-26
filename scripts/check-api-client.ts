@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { diffDirectories, GENERATED_DIR, generateApiClient } from './api-client.ts';
+import { diffDirectories, generateApiClient, GENERATED_DIR } from './api-client.ts';
 
 const outputDir = mkdtempSync(join(tmpdir(), 'api-client-'));
 try {

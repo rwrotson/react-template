@@ -1,7 +1,8 @@
 import * as z from 'zod';
 
-import { ENV_PREFIX } from './runtime-config.ts';
 import { appConfigSchema } from '../src/shared/config/schema.ts';
+
+import { ENV_PREFIX } from './runtime-config.ts';
 
 interface JsonSchemaProperty {
   readonly type?: string;

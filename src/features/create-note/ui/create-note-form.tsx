@@ -5,9 +5,10 @@ import { NOTE_MAX_LENGTH } from '@/entities/note';
 import { getErrorMessage } from '@/shared/api';
 import { Button, TextAreaField } from '@/shared/ui';
 
-import styles from './create-note-form.module.css';
 import { createNoteSchema } from '../model/schema';
 import { useCreateNote } from '../model/use-create-note';
+
+import styles from './create-note-form.module.css';
 
 /** Form that validates and creates a note. */
 export function CreateNoteForm(): ReactNode {
