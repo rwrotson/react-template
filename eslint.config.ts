@@ -78,9 +78,10 @@ export default defineConfig(
               message: 'Import from another slice through its public API: `@/<layer>/<slice>`.',
             },
             {
-              regex: '^@/(?!shared/lib/)[^/]+/[^/]+/.+|^@/shared/lib/[^/]+/.+',
+              regex:
+                '^@/(?!shared/lib/|entities/[^/]+/@x/[^/]+$)[^/]+/[^/]+/.+|^@/shared/lib/[^/]+/.+',
               message:
-                'Import a slice or shared segment through its public API (`@/<layer>/<slice>`, `@/shared/lib/<name>`), not its internals.',
+                'Import a slice or shared segment through its public API (`@/<layer>/<slice>`, `@/shared/lib/<name>`, entity `@x/<consumer>`), not its internals.',
             },
           ],
         },
@@ -205,6 +206,18 @@ export default defineConfig(
                 },
               },
             })),
+            // Entities reach each other only through the `@x/<consumer>` API made for the consumer.
+            {
+              from: { element: { type: 'entities' } },
+              allow: {
+                to: {
+                  element: {
+                    type: 'entities',
+                    fileInternalPath: '@x/{{from.element.captured.slice}}.ts',
+                  },
+                },
+              },
+            },
             // Shared segments may use each other.
             {
               from: { element: { type: 'shared' } },

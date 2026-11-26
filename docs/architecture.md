@@ -6,6 +6,8 @@ The source follows [Feature-Sliced Design](https://feature-sliced.design/) (FSD 
 
 A layer may import only the layers below it. Inside a layer, a slice cannot import another slice.
 
+The one exception is entities: when one entity needs another (an order shows its customer), the provider exposes a separate public API for that consumer in `entities/<provider>/@x/<consumer>.ts`, and the consumer imports `@/entities/<provider>/@x/<consumer>`. Export only what the consumer needs, and prefer composing entities in a higher layer.
+
 | Layer    | Location                  | Responsibility                                                                       | May import                          |
 | -------- | ------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------- |
 | App      | `src/app/`                | Entry point, composition root, router, layouts, global styles                        | All layers                          |
@@ -23,7 +25,7 @@ Slices use the standard segments: `ui` (components and styles), `model` (types, 
 
 | Check                                      | Command          | What it enforces                                                                                                                                                            |
 | ------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `eslint-plugin-boundaries`                 | `pnpm lint`      | Layer direction, no cross-slice imports, imports only through `index.ts`, packages per layer                                                                                |
+| `eslint-plugin-boundaries`                 | `pnpm lint`      | Layer direction, no cross-slice imports except entity `@x`, imports only through `index.ts`, packages per layer                                                             |
 | `no-restricted-imports`                    | `pnpm lint`      | No deep imports such as `@/entities/note/model/note`                                                                                                                        |
 | `import-x`                                 | `pnpm lint`      | No cycles, no undeclared or transitive packages, top-level `import type`, named exports only, import order (packages, `@/`, parent, sibling, CSS module last; names sorted) |
 | `react-refresh`                            | `pnpm lint`      | `.tsx` modules export only components, so Fast Refresh keeps state                                                                                                          |
