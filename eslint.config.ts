@@ -5,6 +5,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier/flat';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import boundaries from 'eslint-plugin-boundaries';
+import checkFile from 'eslint-plugin-check-file';
 import importX from 'eslint-plugin-import-x';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactDom from 'eslint-plugin-react-dom';
@@ -159,6 +160,44 @@ export default defineConfig(
       jsxA11y.flatConfigs.strict,
     ],
     languageOptions: { globals: globals.browser },
+  },
+
+  // File and folder names: kebab-case, extensions such as `.test` and `.module` aside; `@x` is FSD's.
+  {
+    files: ['{src,tests,scripts}/**/*.{ts,tsx}'],
+    plugins: { 'check-file': checkFile },
+    rules: {
+      'check-file/filename-naming-convention': [
+        'error',
+        { '**/*.{ts,tsx}': 'KEBAB_CASE' },
+        { ignoreMiddleExtensions: true },
+      ],
+      'check-file/folder-naming-convention': [
+        'error',
+        { '{src,tests,scripts}/**/': 'KEBAB_CASE' },
+        { ignoreWords: ['@x'] },
+      ],
+    },
+  },
+  // CSS modules: only their names are linted, through the plugin's empty-file processor.
+  {
+    files: ['src/**/*.css'],
+    ignores: ['**/*.css/**'],
+    plugins: { 'check-file': checkFile },
+    processor: 'check-file/eslint-processor-check-file',
+  },
+  // The processor's virtual block is `<file>.css/0_<absolute path>`, so the pattern ends in `.css`.
+  {
+    files: ['src/**/*.css/**/*.css'],
+    extends: [tseslint.configs.disableTypeChecked],
+    plugins: { 'check-file': checkFile },
+    rules: {
+      'check-file/filename-naming-convention': [
+        'error',
+        { '**/*.css': 'KEBAB_CASE' },
+        { ignoreMiddleExtensions: true },
+      ],
+    },
   },
 
   // Fast Refresh: a module that exports anything but components reloads the page instead.
