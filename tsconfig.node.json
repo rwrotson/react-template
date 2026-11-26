@@ -14,7 +14,8 @@
     "*.config.ts",
     "plopfile.ts",
     "scripts",
-    "e2e",
+    "tests/scripts",
+    "tests/e2e",
     "docs/.vitepress/*.ts"
   ]
 }

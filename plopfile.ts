@@ -6,6 +6,7 @@ import { format, resolveConfig } from 'prettier';
 
 const SLICE_LAYERS = ['entities', 'features', 'widgets', 'pages'] as const;
 type SliceLayer = (typeof SLICE_LAYERS)[number];
+const TEST_FILE = /\.test\.tsx?$/;
 const KEBAB_CASE = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
 const validateName = (value: string): true | string =>
@@ -18,6 +19,7 @@ const add = (path: string, templateFile: string): ActionType => ({
 });
 
 // Files each layer starts with, relative to the slice; `{{component}}` is the UI component file.
+// Tests go to the same path under `tests/unit`.
 const LAYER_FILES: Record<SliceLayer, readonly (readonly [string, string])[]> = {
   entities: [
     ['index.ts', 'plop/entity/index.ts.hbs'],
@@ -56,7 +58,7 @@ const COMPONENT_SUFFIX: Record<SliceLayer, string> = {
 
 const NEXT_STEPS: Record<SliceLayer, string> = {
   entities:
-    'Next: shape the type and port, add an adapter in `api/` and a fake with a contract suite in `testing.ts` (see `entities/note`), wire it in `src/app/composition/`, then run `pnpm check`.',
+    'Next: shape the type and port, add an adapter in `api/` and a fake with a contract suite in `tests/support/<name>.ts` (see `tests/support/note.ts`), wire it in `src/app/composition/`, then run `pnpm check`.',
   features:
     'Next: call an entity port in the mutation and invalidate its query keys (see `features/delete-note`), then run `pnpm check`.',
   widgets: 'Next: compose entities and features in the component, then run `pnpm check`.',
@@ -89,9 +91,11 @@ export default function plop(plop: NodePlopAPI): void {
     actions: (answers = {}) => {
       const layer = answers['layer'] as SliceLayer;
       answers['component'] = `${String(answers['name'])}${COMPONENT_SUFFIX[layer]}`;
+      answers['module'] =
+        `@/${layer}/${String(answers['name'])}/ui/${String(answers['component'])}`;
       const files = [
         ...LAYER_FILES[layer].map(([path, template]) => [
-          `src/{{layer}}/{{name}}/${path}`,
+          `${TEST_FILE.test(path) ? 'tests/unit' : 'src'}/{{layer}}/{{name}}/${path}`,
           template,
         ]),
         [
@@ -119,11 +123,12 @@ export default function plop(plop: NodePlopAPI): void {
     ],
     actions: (answers = {}) => {
       answers['component'] = String(answers['name']);
+      answers['module'] = `@/shared/ui/${String(answers['name'])}/${String(answers['name'])}`;
       return [
         add('src/shared/ui/{{name}}/index.ts', 'plop/shared-ui/index.ts.hbs'),
         add('src/shared/ui/{{name}}/{{name}}.tsx', 'plop/slice/component.tsx.hbs'),
         add('src/shared/ui/{{name}}/{{name}}.module.css', 'plop/slice/component.module.css.hbs'),
-        add('src/shared/ui/{{name}}/{{name}}.test.tsx', 'plop/slice/component.test.tsx.hbs'),
+        add('tests/unit/shared/ui/{{name}}/{{name}}.test.tsx', 'plop/slice/component.test.tsx.hbs'),
         {
           type: 'append',
           path: 'src/shared/ui/index.ts',

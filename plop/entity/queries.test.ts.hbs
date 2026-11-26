@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { createTestQueryClient } from '@/shared/testing';
-
-import { {{camelCase name}}Keys, {{camelCase name}}Queries } from './queries';
-import type { {{pascalCase name}}Repository } from './repository';
+import { {{camelCase name}}Keys, {{camelCase name}}Queries } from '@/entities/{{name}}/model/queries';
+import type { {{pascalCase name}}Repository } from '@/entities/{{name}}/model/repository';
+import { createTestQueryClient } from '@tests/support';
 
 const item = { id: '1', title: 'First' };
 const repository: {{pascalCase name}}Repository = {

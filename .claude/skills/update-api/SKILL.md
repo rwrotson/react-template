@@ -10,7 +10,7 @@ description: Change or extend the backend API contract (openapi/openapi.json), r
    ```bash
    pnpm api:generate
    ```
-3. Update the entity adapter in `src/entities/<entity>/api/`. Map DTOs to domain types and API errors (`isApiError(error, 404)`) to domain errors. Extend the port in `model/repository.ts` and the fake in `testing.ts` when the behavior changes.
+3. Update the entity adapter in `src/entities/<entity>/api/`. Map DTOs to domain types and API errors (`isApiError(error, 404)`) to domain errors. Extend the port in `model/repository.ts` and the fake in `tests/support/<entity>.ts` when the behavior changes.
 4. Update `src/shared/mocks/handlers.ts` and `notes-db.ts` (or the entity's mock data) so MSW implements the new contract.
 5. Extend the port contract suite (`describe<Entity>RepositoryContract`) for the new behavior. It runs against the fake and against the HTTP adapter with MSW.
 6. Run `pnpm check`; it includes `pnpm api:check`. Run `pnpm test:e2e` too when user flows change.

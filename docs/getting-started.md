@@ -47,5 +47,5 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
    - Image names: `compose.yml`, `compose.dev.yml` (including the backend image), the CI image tag in `.github/workflows/ci.yml`, the `LABEL` in `Dockerfile`, and the commands in `docs/deployment.md`.
    - Documentation: `README.md`, `docs/index.md`, `docs/.vitepress/config.ts`, and the backend links in `docs/architecture.md` and `docs/deployment.md`.
 2. Replace `openapi/openapi.json` with your backend's schema and run `pnpm api:generate`.
-3. Delete the notes example (`entities/note`, `features/create-note`, `features/delete-note`, `widgets/notes-list`, `pages/notes`), or keep it as a reference until the first real slice exists. Replace the handlers and `notes-db.ts` in `shared/mocks` with ones for your API; the dev server, tests, and E2E use them.
+3. Delete the notes example (`entities/note`, `features/create-note`, `features/delete-note`, `widgets/notes-list`, `pages/notes`, with their tests in `tests/unit` and `tests/support/note.ts`), or keep it as a reference until the first real slice exists. Replace the handlers and `notes-db.ts` in `shared/mocks` with ones for your API; the dev server, tests, and E2E use them.
 4. Run `pnpm template:check` again. It exits with an error until no template names remain.

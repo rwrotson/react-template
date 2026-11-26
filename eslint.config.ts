@@ -22,9 +22,10 @@ const below = (layer: (typeof LAYERS)[number]) => LAYERS.slice(LAYERS.indexOf(la
 const anyOf = (names: readonly string[]) =>
   names.length === 1 ? names[0] : `{${names.join(',')}}`;
 
-const TEST_FILES = ['**/*.test.{ts,tsx}', 'src/shared/testing/**', 'src/entities/*/testing.ts'];
+// Vitest tests and their helpers; Playwright tests live in `tests/e2e`.
+const TEST_FILES = ['tests/{unit,scripts,support}/**/*.{ts,tsx}'];
 
-/** Disallows `source` outside the listed element types (test files are exempt). */
+/** Disallows `source` outside the listed element types. */
 const onlyIn = (source: string, types: readonly string[], message: string) => [
   {
     from: { element: { type: `!${anyOf(types)}` } },
@@ -77,7 +78,7 @@ export default defineConfig(
               message: 'Import from another slice through its public API: `@/<layer>/<slice>`.',
             },
             {
-              regex: '^@/(?!shared/lib/)[^/]+/[^/]+/(?!testing$).+|^@/shared/lib/[^/]+/.+',
+              regex: '^@/(?!shared/lib/)[^/]+/[^/]+/.+|^@/shared/lib/[^/]+/.+',
               message:
                 'Import a slice or shared segment through its public API (`@/<layer>/<slice>`, `@/shared/lib/<name>`), not its internals.',
             },
@@ -92,6 +93,8 @@ export default defineConfig(
     plugins: { 'import-x': importX },
     settings: {
       'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
+      // The resolver reads the root tsconfig, which does not map the test-only `@tests` alias.
+      'import-x/internal-regex': '^@tests/',
     },
     rules: {
       // Type-only imports are whole `import type` statements, which `verbatimModuleSyntax` erases.
@@ -116,7 +119,7 @@ export default defineConfig(
             '*.config.{ts,mjs}',
             'plopfile.ts',
             'scripts/**',
-            'e2e/**',
+            'tests/e2e/**',
             'docs/**',
             'docs/.vitepress/**',
           ],
@@ -147,7 +150,7 @@ export default defineConfig(
 
   // React: hooks and React Compiler rules, DOM pitfalls, accessibility.
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'tests/{unit,support}/**/*.{ts,tsx}'],
     extends: [
       reactX.configs['recommended-type-checked'],
       reactDom.configs.recommended,
@@ -169,7 +172,6 @@ export default defineConfig(
       'boundaries/include': ['src/**/*'],
       'boundaries/elements': [
         { type: 'app', pattern: 'src/app', partialMatch: false },
-        { type: 'shared-testing', pattern: 'src/shared/testing', partialMatch: false },
         // Each `shared/lib/<name>` is a separate segment with its own public API.
         { type: 'shared', pattern: 'src/shared/lib/*', capture: ['slice'], partialMatch: false },
         ...LAYERS.filter((layer) => layer !== 'app').map((layer) => ({
@@ -179,7 +181,6 @@ export default defineConfig(
           partialMatch: false,
         })),
       ],
-      'boundaries/files': [{ category: 'test', pattern: TEST_FILES }],
     },
     rules: {
       'boundaries/no-unknown-files': 'error',
@@ -208,18 +209,6 @@ export default defineConfig(
             {
               from: { element: { type: 'shared' } },
               allow: { to: { element: { type: 'shared', fileInternalPath: 'index.{ts,tsx}' } } },
-            },
-            {
-              from: { element: { type: 'shared-testing' } },
-              allow: { to: { element: { type: 'shared', fileInternalPath: 'index.{ts,tsx}' } } },
-            },
-            // Tests may also use test helpers and the `testing` entry point of entities.
-            {
-              from: { file: { categories: 'test' } },
-              allow: [
-                { to: { element: { type: 'shared-testing' } } },
-                { to: { element: { type: 'entities', fileInternalPath: 'testing.ts' } } },
-              ],
             },
             // Packages: any, except those limited to specific places below.
             { allow: { to: { module: { origin: '{external,core}' } } } },
@@ -258,11 +247,6 @@ export default defineConfig(
               disallow: { to: { module: { source: '@hey-api/*' } } },
               message: 'Use the generated SDK through @/shared/api.',
             },
-            // Tests may use MSW and anything else for setup.
-            {
-              from: { file: { categories: 'test' } },
-              allow: { to: { module: { origin: '{external,core}' } } },
-            },
           ],
         },
       ],
@@ -287,13 +271,16 @@ export default defineConfig(
     },
   },
 
-  { files: ['src/**/*.test.{ts,tsx}'], extends: [testingLibrary.configs['flat/react']] },
+  // Tests sit outside the slices: unit tests exercise slice internals.
+  { files: ['tests/**/*.{ts,tsx}'], rules: { 'no-restricted-imports': 'off' } },
+
+  { files: ['tests/unit/**/*.test.{ts,tsx}'], extends: [testingLibrary.configs['flat/react']] },
 
   // Vitest runs without globals, so Testing Library cannot register its automatic cleanup.
-  { files: ['src/shared/testing/setup.ts'], rules: { 'testing-library/no-manual-cleanup': 'off' } },
+  { files: ['tests/support/setup.ts'], rules: { 'testing-library/no-manual-cleanup': 'off' } },
   // `logger.debug()` is the code under test, not a Testing Library debug call.
   {
-    files: ['src/shared/lib/logger/*.test.ts'],
+    files: ['tests/unit/shared/lib/logger/*.test.ts'],
     rules: { 'testing-library/no-debugging-utils': 'off' },
   },
 
@@ -318,7 +305,7 @@ export default defineConfig(
       '*.config.ts',
       'plopfile.ts',
       'scripts/**/*.ts',
-      'e2e/**/*.ts',
+      'tests/{e2e,scripts}/**/*.ts',
       'docs/.vitepress/**/*.ts',
     ],
     languageOptions: { globals: globals.node },

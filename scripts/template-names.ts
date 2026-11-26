@@ -11,7 +11,7 @@ export const TEMPLATE_NAMES = [
 export const IGNORED_FILES: readonly string[] = [
   'CHANGELOG.md',
   'scripts/template-names.ts',
-  'scripts/template-names.test.ts',
+  'tests/scripts/template-names.test.ts',
 ];
 
 /** A template name found in a file. */

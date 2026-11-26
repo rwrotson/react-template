@@ -15,15 +15,15 @@ A layer may import only the layers below it. Inside a layer, a slice cannot impo
 | Entities | `src/entities/<entity>/`  | Domain model, repository port, HTTP adapter, query options, entity UI                | Shared                              |
 | Shared   | `src/shared/<segment>/`   | Infrastructure without business knowledge: API client, config, logger, UI kit, mocks | Shared                              |
 
-Slices use the standard segments: `ui` (components and styles), `model` (types, state, hooks, query options), `api` (adapters for remote data), `lib` (helpers). Each slice exposes its public API through `index.ts`, and every other module imports from it, for example `@/entities/note`. The only other public entry point is an entity's test-only `testing.ts`.
+Slices use the standard segments: `ui` (components and styles), `model` (types, state, hooks, query options), `api` (adapters for remote data), `lib` (helpers). Each slice exposes its public API through `index.ts`, and every other module imports from it, for example `@/entities/note`.
 
-`shared` has no slices. Each segment (`api`, `config`, `ui`, `mocks`, `mock-worker`, `testing`) and each `shared/lib/<name>` has its own `index.ts`.
+`shared` has no slices. Each segment (`api`, `config`, `ui`, `mocks`, `mock-worker`) and each `shared/lib/<name>` has its own `index.ts`.
 
 ## Enforcement
 
 | Check                                      | Command          | What it enforces                                                                                                                                                            |
 | ------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `eslint-plugin-boundaries`                 | `pnpm lint`      | Layer direction, no cross-slice imports, imports only through `index.ts`, test helpers only from tests, packages per layer                                                  |
+| `eslint-plugin-boundaries`                 | `pnpm lint`      | Layer direction, no cross-slice imports, imports only through `index.ts`, packages per layer                                                                                |
 | `no-restricted-imports`                    | `pnpm lint`      | No deep imports such as `@/entities/note/model/note`                                                                                                                        |
 | `import-x`                                 | `pnpm lint`      | No cycles, no undeclared or transitive packages, top-level `import type`, named exports only, import order (packages, `@/`, parent, sibling, CSS module last; names sorted) |
 | `react-refresh`                            | `pnpm lint`      | `.tsx` modules export only components, so Fast Refresh keeps state                                                                                                          |
@@ -52,14 +52,13 @@ entities/note/
   model/queries.ts              noteKeys, noteQueries (TanStack Query options)
   api/http-note-repository.ts   createHttpNoteRepository(client): the HTTP adapter
   ui/note-card.tsx              NoteCard
-  testing.ts                    createFakeNoteRepository(), describeNoteRepositoryContract()
   index.ts                      public API
 ```
 
 - Features and widgets read the port with `useNoteRepository()` and never see HTTP types.
 - The adapter is the only code that calls the generated SDK. It maps `404` responses to `NoteNotFoundError`.
 - `app/composition/dependencies.ts` builds the API client and the repository. `AppProviders` puts them into context.
-- Tests swap in the in-memory fake. `describeNoteRepositoryContract()` runs the same behavior suite against the fake and against the HTTP adapter with MSW handlers, so the fake cannot drift from the real adapter.
+- Tests swap in the in-memory fake from `tests/support/note.ts`. `describeNoteRepositoryContract()` runs the same behavior suite against the fake and against the HTTP adapter with MSW handlers, so the fake cannot drift from the real adapter.
 
 ## State
 
@@ -90,7 +89,7 @@ The contract matches the `/api/v1/notes` routes and problem details of [fastapi-
 
 ## Adding code
 
-Generate the structure with `pnpm gen` (plop), then fill it in. Each layer gets a starting point that passes `pnpm check`; the CI `generators` job verifies this:
+Generate the structure with `pnpm gen` (plop), then fill it in. Each layer gets a starting point that passes `pnpm check`, with tests in `tests/unit/<layer>/<slice>/`; the CI `generators` job verifies this:
 
 | Layer      | Generated                                                                                               |
 | ---------- | ------------------------------------------------------------------------------------------------------- |

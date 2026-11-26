@@ -8,7 +8,7 @@
     "src/widgets/*/index.ts",
     "src/pages/*/index.ts"
   ],
-  "exclude": ["src/shared/api/generated/**", "src/shared/testing/**", "src/shared/lib/index.ts"],
+  "exclude": ["src/shared/api/generated/**", "src/shared/lib/index.ts"],
   "tsconfig": "tsconfig.app.json",
   "plugin": ["typedoc-plugin-markdown", "typedoc-vitepress-theme"],
   "out": "docs/reference",

@@ -35,9 +35,9 @@ src/
   widgets/    composite UI blocks
   features/   user interactions (forms, mutations, toggles)
   entities/   domain types, repository ports, HTTP adapters, query options
-  shared/     API client, config, logger, UI kit, mocks, test helpers
+  shared/     API client, config, logger, UI kit, mocks
 openapi/      API contract used for code generation
-e2e/          Playwright specs
+tests/        unit, script, and Playwright tests; test helpers
 docker/       nginx templates and the runtime config entrypoint
 docs/         VitePress documentation
 ```

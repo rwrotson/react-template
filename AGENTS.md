@@ -89,11 +89,11 @@ Use the `Logger` port (`useLogger()` in components, injected elsewhere). `no-con
 
 ## Testing
 
-- Tests sit next to the code as `*.test.ts(x)`. Shared helpers are in `@/shared/testing`, and per-entity fakes and port contracts are in `@/entities/<name>/testing`. Production code must not import either.
+- Tests live in `tests/`: unit tests in `tests/unit/` at the path of the code under test (`tests/unit/entities/note/model/queries.test.tsx`), script tests in `tests/scripts/`, Playwright specs in `tests/e2e/`. Shared helpers, per-entity fakes, and port contracts are in `tests/support/` (`@tests/support`, `@tests/support/<entity>`). Unit tests import code through `@/…`, internals included; production code never imports `tests/`.
 - Query by role and accessible name. Use the in-memory fake for ports, and MSW (`server.use(...createHandlers(db))`) when the HTTP adapter is under test. Unhandled requests and unexpected `console.warn`/`console.error` calls fail tests.
 - Tests run in random order. Do not depend on shared mutable state; reset stores and storage in `afterEach`.
 - A new adapter for a port must pass that port's `describe<Port>Contract()`.
-- E2E specs import `test` from `e2e/fixtures.ts`, which fails a test on browser console errors.
+- E2E specs import `test` from `tests/e2e/fixtures.ts`, which fails a test on browser console errors.
 
 ## Commit Handoff
 
