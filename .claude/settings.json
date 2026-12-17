@@ -30,11 +30,12 @@
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
-      "Bash(git show *)"
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ],
     "ask": ["Bash(pnpm add *)", "Bash(pnpm remove *)", "Bash(pnpm update *)"],
     "deny": [
-      "Bash(git commit *)",
       "Bash(git push *)",
       "Bash(git tag *)",
       "Bash(git reset --hard *)",
