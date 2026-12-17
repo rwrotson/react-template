@@ -31,6 +31,7 @@ export default defineConfig((env) =>
           // CLI entry points; their logic lives in tested modules.
           'scripts/gen-*.ts',
           'scripts/check-*.ts',
+          'scripts/show-*.ts',
         ],
         thresholds: { lines: 90, branches: 90, functions: 90, statements: 90 },
       },

@@ -5,7 +5,7 @@ description: Add a Feature-Sliced Design slice (entity, feature, widget, or page
 
 # Add a slice
 
-1. Pick the layer. Read `src/<layer>/AGENTS.md`.
+1. Pick the layer. Run `pnpm agent:docs src/<layer>` and read the listed docs.
    - A domain noun with data → `entities/<noun>`
    - A user action → `features/<verb>-<noun>`
    - A block combining entities and features → `widgets/<name>`

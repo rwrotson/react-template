@@ -56,6 +56,9 @@ const COMPONENT_SUFFIX: Record<SliceLayer, string> = {
   pages: '-page',
 };
 
+const AGENT_DOCS_REMINDER =
+  'If the new code has rules of its own, add them to `docs/agent/<its path>/index.md`.';
+
 const NEXT_STEPS: Record<SliceLayer, string> = {
   entities:
     'Next: shape the type and port, add an adapter in `api/` and a fake with a contract suite in `tests/support/<name>.ts` (see `tests/support/note.ts`), wire it in `src/app/composition/`, then run `pnpm check`.',
@@ -107,6 +110,7 @@ export default function plop(plop: NodePlopAPI): void {
         ...files.map(([path, template]) => add(path, template)),
         { type: 'format', files: files.map(([path]) => path) },
         NEXT_STEPS[layer],
+        AGENT_DOCS_REMINDER,
       ];
     },
   });
@@ -136,6 +140,7 @@ export default function plop(plop: NodePlopAPI): void {
           template: "export { {{pascalCase name}} } from './{{name}}';\n",
         },
         'Next: move the new export in src/shared/ui/index.ts into alphabetical order, then run `pnpm check`.',
+        AGENT_DOCS_REMINDER,
       ];
     },
   });

@@ -15,6 +15,8 @@ export default defineConfig({
   description: 'Production-ready React SPA template with Feature-Sliced Design',
   // GitHub Pages serves the site from /<repository>/; the release workflow sets DOCS_BASE.
   base: process.env['DOCS_BASE'] ?? '/',
+  // Agent instructions, not user documentation.
+  srcExclude: ['agent/**'],
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {

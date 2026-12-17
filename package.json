@@ -27,6 +27,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "api:generate": "openapi-ts && prettier --write src/shared/api/generated",
+    "agent:docs": "tsx scripts/show-agent-docs.ts",
     "api:check": "tsx scripts/check-api-client.ts",
     "docs:config": "tsx scripts/gen-config-page.ts",
     "docs:reference": "typedoc",

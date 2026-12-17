@@ -34,6 +34,7 @@ To use a real backend, set `APP_ENABLE_MOCKS=false` in `.env`. The dev server pr
 | `pnpm deps:audit`                                                   | Audit production dependencies                                                                          |
 | `pnpm release`                                                      | Bump the version, update `CHANGELOG.md`, and tag                                                       |
 | `pnpm template:check`                                               | List template names left in a new project                                                              |
+| `pnpm agent:docs <path>`                                            | List the agent docs (`docs/agent/`) that apply to a path                                               |
 
 ## Commits and releases
 
