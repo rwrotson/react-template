@@ -33,8 +33,8 @@ describe('agentDocChain', () => {
 
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), 'agent-docs-'));
-    touch('docs/agent/src/index.md');
-    touch('docs/agent/src/entities/index.md');
+    touch('docs/agents/src/index.md');
+    touch('docs/agents/src/entities/index.md');
     touch('src/entities/note/api/http.ts');
   });
 
@@ -44,20 +44,20 @@ describe('agentDocChain', () => {
 
   it('lists the docs on the path of a file, outermost first', () => {
     expect(agentDocChain('src/entities/note/api/http.ts', root)).toEqual([
-      'docs/agent/src/index.md',
-      'docs/agent/src/entities/index.md',
+      'docs/agents/src/index.md',
+      'docs/agents/src/entities/index.md',
     ]);
   });
 
   it('includes the doc of a directory itself', () => {
     expect(agentDocChain('src/entities', root)).toEqual([
-      'docs/agent/src/index.md',
-      'docs/agent/src/entities/index.md',
+      'docs/agents/src/index.md',
+      'docs/agents/src/entities/index.md',
     ]);
   });
 
   it('accepts absolute paths inside the repository', () => {
-    expect(agentDocChain(join(root, 'src/app.tsx'), root)).toEqual(['docs/agent/src/index.md']);
+    expect(agentDocChain(join(root, 'src/app.tsx'), root)).toEqual(['docs/agents/src/index.md']);
   });
 
   it('returns nothing for a path without docs', () => {
@@ -70,10 +70,10 @@ describe('agentDocChain', () => {
   });
 
   it('lists every doc file, skipping OS metadata files', () => {
-    touch('docs/agent/.DS_Store');
+    touch('docs/agents/.DS_Store');
     expect(listAgentDocs(root)).toEqual([
-      'docs/agent/src/entities/index.md',
-      'docs/agent/src/index.md',
+      'docs/agents/src/entities/index.md',
+      'docs/agents/src/index.md',
     ]);
   });
 
@@ -93,7 +93,7 @@ describe('markdown links', () => {
   });
 
   it('resolves targets against the linking document', () => {
-    expect(resolveLink('docs/agent/src/index.md', '../../architecture.md')).toBe(
+    expect(resolveLink('docs/agents/src/index.md', '../../architecture.md')).toBe(
       'docs/architecture.md',
     );
   });

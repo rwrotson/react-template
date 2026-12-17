@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Repository conventions for coding agents. This file holds the rules that apply everywhere; area rules live in `docs/agent/`.
+Repository conventions for coding agents. This file holds the rules that apply everywhere; area rules live in `docs/agents/`.
 
 ## Project Overview
 
@@ -10,7 +10,7 @@ Package: `react-app` | Entry point: `src/app/main.tsx` | Tooling: Node 24 LTS an
 
 ## Agent docs
 
-`docs/agent/` mirrors the repository tree: `docs/agent/<dir>/index.md` holds the rules for `<dir>` and everything below it. Before editing a file, read every existing `index.md` on its path, outermost first; inner rules refine outer ones. `pnpm agent:docs <path>` lists them. A missing page means no rules beyond the parent's. An optional `## Decisions` section records intentional choices; do not "fix" them.
+`docs/agents/` mirrors the repository tree: `docs/agents/<dir>/index.md` holds the rules for `<dir>` and everything below it. Before editing a file, read every existing `index.md` on its path, outermost first; inner rules refine outer ones. `pnpm agent:docs <path>` lists them. A missing page means no rules beyond the parent's. An optional `## Decisions` section records intentional choices; do not "fix" them.
 
 ## Commands
 
@@ -59,7 +59,7 @@ Others: `fmt`, `typecheck`, `lint`, `lint:css`, `lint:arch`, `lint:dead`, `test`
 
 - Write documentation and comments in English. Keep them short and factual, without editorial commentary or tutorials.
 - Give exported functions, components, classes, and interfaces a one-line TSDoc comment (`/** ... */`) that describes their purpose without repeating names, parameters, or types. Tests are exempt.
-- Do not add file header comments. Put module behavior in `docs/` or the matching `docs/agent/<dir>/index.md`.
+- Do not add file header comments. Put module behavior in `docs/` or the matching `docs/agents/<dir>/index.md`.
 - Keep inline comments only for non-obvious behavior or decisions, on the line they explain or immediately above.
 
 ## Decisions

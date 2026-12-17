@@ -57,7 +57,7 @@ const COMPONENT_SUFFIX: Record<SliceLayer, string> = {
 };
 
 const AGENT_DOCS_REMINDER =
-  'If the new code has rules of its own, add them to `docs/agent/<its path>/index.md`.';
+  'If the new code has rules of its own, add them to `docs/agents/<its path>/index.md`.';
 
 const NEXT_STEPS: Record<SliceLayer, string> = {
   entities:

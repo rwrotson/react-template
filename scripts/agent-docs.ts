@@ -2,7 +2,7 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 /** Directory that mirrors the repository tree with one `index.md` per documented directory. */
-export const AGENT_DOCS_DIR = 'docs/agent';
+export const AGENT_DOCS_DIR = 'docs/agents';
 
 const toPosix = (path: string): string => path.split(sep).join('/');
 

@@ -16,7 +16,7 @@ export default defineConfig({
   // GitHub Pages serves the site from /<repository>/; the release workflow sets DOCS_BASE.
   base: process.env['DOCS_BASE'] ?? '/',
   // Agent instructions, not user documentation.
-  srcExclude: ['agent/**'],
+  srcExclude: ['agents/**'],
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {

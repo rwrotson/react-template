@@ -61,7 +61,7 @@ Runtime settings are the `APP_*` environment variables declared in the config sc
 - [Architecture](docs/architecture.md): layers, ports, state, the API client, and errors
 - [Testing](docs/testing.md): unit, component, and E2E conventions
 - [Deployment](docs/deployment.md): the image, compose, and releases
-- [AGENTS.md](AGENTS.md): rules for coding agents (Claude Code reads it through `CLAUDE.md`); area rules live in `docs/agent/`, which mirrors the repository tree (`pnpm agent:docs <path>` lists the pages for a path)
+- [AGENTS.md](AGENTS.md): rules for coding agents (Claude Code reads it through `CLAUDE.md`); area rules live in `docs/agents/`, which mirrors the repository tree (`pnpm agent:docs <path>` lists the pages for a path)
 
 ## License
 
