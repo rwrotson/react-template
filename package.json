@@ -40,9 +40,9 @@
     "check": "pnpm fmt:check && pnpm typecheck && pnpm lint && pnpm lint:css && pnpm lint:arch && pnpm lint:dead && pnpm api:check && pnpm test"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@tanstack/react-form": "^1.33.6",
-    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-router": "^1.171.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
